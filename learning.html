@@ -108,6 +108,111 @@ th{background:#252e27;color:var(--gold2)}
 @media(max-width:560px){header{padding:11px 4%}.brand{font-size:16px}.header-progress{font-size:9px}.header-exam{font-size:10px;padding:7px}.hero{padding:22px}.stats{gap:7px}.stat{padding:9px 11px}.exam-controls{grid-template-columns:1fr}.card{padding:17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
+
+
+/* =========================================================
+   GURUKULAM — ANCIENT TAMIL ROYAL HERITAGE THEME
+   Unified visual language shared with the homepage
+   ========================================================= */
+:root{
+ --bg:#100b08;--bg2:#17100b;--panel:#21150e;--panel2:#2c1c11;
+ --gold:#d9ad57;--gold2:#f4d58a;--gold-dark:#98703a;
+ --copper:#a85c32;--copper-light:#cf8953;
+ --text:#f1e5cd;--muted:#b8a58c;--stone:#77634f;
+ --line:rgba(217,173,87,.23);--line-strong:rgba(217,173,87,.55);
+ --green:#9eaf82;--red:#c77d69;
+ --sans:'DM Sans','Noto Sans Tamil',sans-serif;
+ --tamil:'Noto Serif Tamil','Noto Sans Tamil',serif;
+ --serif:'Noto Serif Tamil',serif;
+ --shadow:0 24px 70px rgba(0,0,0,.38);
+}
+html{scroll-padding-top:100px;background:var(--bg)}
+body{background:radial-gradient(ellipse at 78% 4%,rgba(168,92,50,.12),transparent 32%),radial-gradient(ellipse at 4% 42%,rgba(217,173,87,.055),transparent 28%),var(--bg);color:var(--text);font-family:var(--tamil);line-height:2}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:linear-gradient(rgba(244,213,138,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,213,138,.025) 1px,transparent 1px);background-size:42px 42px}
+header{background:rgba(16,11,8,.94);border-bottom:1px solid var(--line);box-shadow:0 8px 35px rgba(0,0,0,.22)}
+.brand{color:var(--gold2);letter-spacing:4px;text-shadow:0 0 24px rgba(217,173,87,.16)}
+.brand small{color:var(--muted);font-family:var(--tamil)}
+.header-progress{color:var(--gold2)}
+.header-exam,.mobile-menu{border:1px solid var(--line-strong);color:var(--gold2);background:rgba(217,173,87,.055);transition:.25s}
+.header-exam:hover,.mobile-menu:hover{background:rgba(217,173,87,.15);border-color:var(--gold2)}
+.layout{grid-template-columns:292px minmax(0,1fr)}
+aside{background:linear-gradient(180deg,#1a100a,#120d09);border-right:1px solid var(--line);box-shadow:12px 0 35px rgba(0,0,0,.12)}
+.sidebar-title,.unit-label,.eyebrow{color:var(--gold);letter-spacing:2.2px}
+.unit-button{border-radius:3px;border-color:transparent;line-height:1.8}
+.unit-button:hover,.unit-button.active{background:linear-gradient(100deg,rgba(217,173,87,.13),rgba(168,92,50,.07));border-color:var(--line-strong);color:var(--gold2)}
+.unit-button small{color:var(--copper-light)}
+.sidebar-action{background:linear-gradient(100deg,#28190f,#1b120c);border-color:var(--line);color:var(--gold2);border-radius:2px}
+.sidebar-action:hover{border-color:var(--gold);background:#302014}
+main{max-width:1450px}
+.hero{border:1px solid var(--line-strong);border-radius:3px;background:radial-gradient(circle at 88% 16%,rgba(217,173,87,.13),transparent 26%),linear-gradient(120deg,#2b1b10,#1b120c 66%,#24150d);box-shadow:var(--shadow);padding:clamp(25px,4vw,48px)}
+.hero:after{content:"தமிழ்";font-family:var(--serif);font-size:clamp(110px,17vw,220px);right:2%;bottom:-.55em;color:rgba(244,213,138,.055);text-shadow:0 0 50px rgba(217,173,87,.08)}
+.hero:before{content:"✧  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ✧";display:block;color:rgba(217,173,87,.45);font:11px var(--sans);letter-spacing:3px;margin-bottom:16px}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--gold2);font-weight:600}
+h1{line-height:1.55;text-shadow:0 5px 25px rgba(0,0,0,.25)}
+.section-heading{border-bottom:1px solid var(--line);padding-bottom:12px}
+.card,.lesson-card,.exam-question,.long-answer{background:linear-gradient(145deg,rgba(44,28,17,.96),rgba(29,18,11,.98));border:1px solid var(--line);border-radius:3px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.card{padding:clamp(18px,2.5vw,30px)}
+.lesson-card{position:relative;overflow:hidden;min-height:125px}
+.lesson-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold2),var(--copper));opacity:.7}
+.lesson-card:hover{transform:translateY(-4px);border-color:var(--gold-dark);box-shadow:0 16px 35px rgba(0,0,0,.25)}
+.lesson-card strong{font-family:var(--serif);font-size:15px;line-height:1.9}
+.lesson-card small{letter-spacing:.7px}
+.stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:2px}
+.stat strong{color:var(--gold2)}
+.progress-bar{height:7px;background:#3a291b;border:1px solid rgba(217,173,87,.12);border-radius:10px}
+.progress-fill{background:linear-gradient(90deg,var(--copper),var(--gold),var(--gold2));box-shadow:0 0 14px rgba(217,173,87,.28);border-radius:10px}
+.action{background:linear-gradient(135deg,var(--gold2),var(--gold));border:1px solid var(--gold2);color:#1b1008;border-radius:2px;box-shadow:0 5px 18px rgba(217,173,87,.12)}
+.action:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.action.secondary{background:transparent;color:var(--gold2);border-color:var(--line-strong);box-shadow:none}
+.search,.exam-controls select,.answer-space{background:#160f0a;border:1px solid var(--line);color:var(--text);border-radius:2px}
+.search:focus,.exam-controls select:focus,.answer-space:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.info{background:linear-gradient(100deg,rgba(217,173,87,.10),rgba(168,92,50,.06));border-left:3px solid var(--gold);border-top:1px solid rgba(217,173,87,.12);border-bottom:1px solid rgba(217,173,87,.12);padding:19px 22px}
+.info strong{color:var(--gold2);font-family:var(--serif)}
+.lesson-body{font-size:14px;line-height:2.25;color:#e6d8bf}
+.lesson-body p{font-size:14px;line-height:2.25;color:#e6d8bf;margin:10px 0 17px}
+.lesson-body h3{font-size:19px;margin:34px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line);position:relative}
+.lesson-body h3:before{content:"◆";font:10px var(--sans);color:var(--copper-light);margin-right:11px;vertical-align:middle}
+.lesson-body ul{padding-left:25px}.lesson-body li{padding-left:5px;margin:9px 0;color:#e5d7bf}
+.lesson-body li::marker{color:var(--gold)}
+.lesson-section{position:relative;margin:20px 0 24px;padding:22px 24px 20px;border:1px solid rgba(217,173,87,.17);border-radius:3px;background:linear-gradient(135deg,rgba(37,23,14,.8),rgba(24,15,9,.72));}
+.lesson-section:after{content:"";position:absolute;right:13px;top:13px;width:25px;height:25px;border-top:1px solid rgba(217,173,87,.3);border-right:1px solid rgba(217,173,87,.3);pointer-events:none}
+.lesson-section h4{margin:0 0 12px;color:var(--gold2);font-size:17px;line-height:1.8}
+.lesson-section p{margin:0;color:#e7dac4}
+.lesson-kicker{display:block;color:var(--copper-light);font:700 9px var(--sans);letter-spacing:2px;margin-bottom:8px}
+.lesson-banner{position:relative;overflow:hidden;margin:18px 0 24px;padding:25px 28px;border:1px solid var(--line-strong);background:radial-gradient(circle at 92% 20%,rgba(217,173,87,.13),transparent 26%),linear-gradient(115deg,#2b1a0f,#1b110a);box-shadow:var(--shadow)}
+.lesson-banner:after{content:"ௐ";position:absolute;right:24px;bottom:-32px;font:110px var(--serif);color:rgba(244,213,138,.06)}
+.lesson-banner h2{position:relative;z-index:1;margin:8px 0;font-size:clamp(23px,3vw,35px)}
+.lesson-banner p{position:relative;z-index:1;color:var(--muted);max-width:800px}
+.lesson-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.lesson-meta span{padding:6px 10px;border:1px solid var(--line);color:var(--gold2);font:10px var(--sans);letter-spacing:.7px;background:rgba(0,0,0,.16)}
+.lesson-outline{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:17px 0 25px}
+.lesson-outline a{display:block;padding:10px 12px;border:1px solid var(--line);background:rgba(217,173,87,.045);color:var(--muted);font-size:11px;line-height:1.7;text-decoration:none}
+.lesson-outline a:hover{color:var(--gold2);border-color:var(--gold-dark)}
+.deep-study{margin:26px 0;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(168,92,50,.09),rgba(217,173,87,.045));}
+.deep-study h4{font-size:16px;margin:0 0 10px}
+.deep-study p{font-size:13px;color:#d8c8ad}
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:15px 0}
+.fact-tile{padding:14px 16px;background:#1a100a;border:1px solid var(--line);border-left:2px solid var(--copper-light);font-size:12px;color:#e8d9c0;line-height:1.9}
+.study-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.study-method div{padding:15px;border:1px solid var(--line);background:rgba(0,0,0,.14)}
+.study-method strong{display:block;color:var(--gold2);font-size:12px;margin-bottom:6px}
+.study-method span{display:block;color:var(--muted);font-size:11px;line-height:1.8}
+.quiz-question,.exam-question{background:#1b120c;border:1px solid var(--line);padding:19px}
+.option{background:#281a10;border:1px solid var(--line);color:var(--text)}
+.option:hover,.option.selected{border-color:var(--gold);background:#382515}
+.option.correct{border-color:var(--green)}.option.wrong{border-color:var(--red)}
+.result{background:#281a10;border:1px solid var(--line-strong)}
+.exam-tab{background:#21150e;border-color:var(--line);color:var(--muted)}
+.exam-tab.active{background:#3a2818;border-color:var(--gold);color:var(--gold2)}
+.model-answer{background:#2a1b10;border-left-color:var(--gold);color:#e8dac3}
+.exam-status{background:#21150e;border-color:var(--line)}
+.footer{border-top:1px solid var(--line);color:var(--muted)}
+.footer:before{content:"✧  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ✧";display:block;color:rgba(217,173,87,.4);font:10px var(--sans);letter-spacing:3px;margin-bottom:15px}
+.back{color:var(--gold2)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{background:#170f09}.study-method{grid-template-columns:1fr}}
+@media(max-width:560px){.lesson-section{padding:17px}.lesson-banner{padding:20px}.lesson-outline{grid-template-columns:1fr}.hero:before{letter-spacing:1px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.lesson-card:hover,.action:hover{transform:none}}
+
 </style>
 </head>
 
@@ -750,49 +855,73 @@ function openLesson(uid,lid){
  currentLesson=lid;
  const u=units.find(x=>x.id===uid);
  const l=u.lessons[lid];
-
  hideViews();
  document.getElementById("lessonView").style.display="block";
 
  const sections=l.sections.map((s,i)=>`
-  <h3>${i+1}. ${s[0]}</h3>
-  <p>${s[1]}</p>
+  <article class="lesson-section" id="topic-${i+1}">
+   <span class="lesson-kicker">TOPIC ${String(i+1).padStart(2,"0")} · விரிவான கருத்துப் பகுதி</span>
+   <h4>${s[0]}</h4>
+   <p>${s[1]}</p>
+  </article>
  `).join("");
-
- const facts=l.facts.map(f=>`<li>${f}</li>`).join("");
+ const outline=l.sections.map((s,i)=>`<a href="#topic-${i+1}">${String(i+1).padStart(2,"0")} · ${s[0]}</a>`).join("");
+ const facts=l.facts.map((f,i)=>`<div class="fact-tile"><span class="lesson-kicker">KEY POINT ${String(i+1).padStart(2,"0")}</span>${f}</div>`).join("");
+ const completed=progress.completedLessons.includes(lessonKey(uid,lid));
+ const sectionNames=l.sections.map(s=>s[0]).join(" · ");
+ const studyContext = uid<=5
+  ? "இந்தப் பாடத்தைப் படிக்கும் போது காலப்பின்னணி, முதன்மை ஆதாரம், சமூகச் சூழல், கருத்தின் பண்பாட்டு பொருள் ஆகியவற்றைத் தனித்தனியாகப் புரிந்துகொள்ளுங்கள். இலக்கியம் அல்லது வரலாற்றுச் செய்தியைப் பயன்படுத்தும்போது அது எந்தக் காலத்தைச் சார்ந்தது, எந்தச் சூழலில் உருவானது, அது எதைச் சுட்டுகிறது என்பதையும் கவனியுங்கள்."
+  : uid<=8
+  ? "இந்தப் பாடத்தைப் புரிந்துகொள்ள அறிவு, இயற்கைச் சூழல், மனிதத் தேவை, தொழில்நுட்பத் தீர்வு, சமூகப் பயன்பாடு ஆகியவற்றின் தொடர்பைக் கவனியுங்கள். ஒரு முறையின் செயல்பாடு மட்டுமல்லாமல் அது ஏன் உருவானது, எந்த வளங்களைப் பயன்படுத்தியது, சமூகத்தின் பொருளாதார வாழ்வில் என்ன பங்கு வகித்தது என்பதையும் ஆராயுங்கள்."
+  : "இந்தப் பாடத்தில் பாரம்பரிய அறிவையும் நவீன அறிவியல் அணுகுமுறையையும் வேறுபடுத்திப் புரிந்துகொள்ளுங்கள். ஒரு கூற்றை ஏற்றுக்கொள்வதற்கு முன் அதன் ஆதாரம், சோதனை முறை, பயன்பாட்டு வரம்பு, பாதுகாப்பு மற்றும் சமூகப் பொறுப்பு ஆகியவற்றைக் கவனியுங்கள்.";
 
  document.getElementById("lessonDetails").innerHTML=`
-  <div class="unit-label">UNIT ${String(uid).padStart(2,"0")} · LESSON ${String(lid+1).padStart(2,"0")}</div>
-  <h2>${l.title}</h2>
-  <p class="muted">${u.name}</p>
+  <div class="unit-label">${u.official?"NIT PRESCRIBED CURRICULUM":"SUPPLEMENTARY CURRICULUM"} · UNIT ${String(uid).padStart(2,"0")} · LESSON ${String(lid+1).padStart(2,"0")}</div>
+  <div class="lesson-banner">
+   <span class="eyebrow">GURUKULAM · KNOWLEDGE ARCHIVE</span>
+   <h2>${l.title}</h2>
+   <p>${u.name} · ${u.english}</p>
+   <div class="lesson-meta"><span>UNIT ${String(uid).padStart(2,"0")}</span><span>LESSON ${String(lid+1).padStart(2,"0")}</span><span>${l.sections.length} விரிவான தலைப்புகள்</span><span>${completed?"✓ நிறைவு செய்யப்பட்டது":"கற்றல் நடைபெறுகிறது"}</span></div>
+  </div>
   <div class="card lesson-body">
    <div class="info">
-    <strong>இந்தப் பாடத்தின் கற்றல் நோக்கம்</strong>
+    <strong>இந்தப் பாடத்தின் கற்றல் நோக்கங்கள்</strong>
     <p>${u.intro}</p>
-    <p>படிக்கும் போது வரையறைகள், முக்கியச் சொற்கள், வரலாற்று ஆதாரங்கள், எடுத்துக்காட்டுகள் மற்றும் காரண–விளைவு தொடர்புகளைத் தனித்தனியாகக் குறிப்பெடுக்கவும்.</p>
+    <p>இந்தப் பாடத்தின் முடிவில் ${l.title} தொடர்பான அடிப்படைக் கருத்துகளை விளக்கவும், முக்கியமான சொற்களை வரையறுக்கவும், தொடர்புடைய வரலாற்று / சமூக / அறிவியல் சூழலை எடுத்துரைக்கவும், கருத்துகளுக்கிடையிலான தொடர்புகளை ஒழுங்குபடுத்தவும் முடியும்.</p>
    </div>
+   <h3>பாட வழிகாட்டி · உள்ளடக்க அமைப்பு</h3>
+   <p>கீழே உள்ள தலைப்புகளை வரிசையாகப் படியுங்கள். ஒவ்வொரு தலைப்பும் தனித்த கருத்துப் பகுதியாக அமைக்கப்பட்டுள்ளது. தேவையான இடங்களில் குறிப்பெடுத்து, பாடத்தின் இறுதியில் உள்ள முக்கியக் குறிப்புகளையும் தேர்வுத் தயாரிப்பு வழிகாட்டியையும் பயன்படுத்துங்கள்.</p>
+   <nav class="lesson-outline" aria-label="பாடத் தலைப்புகள்">${outline}</nav>
    <h3>விரிவான பாட விளக்கம்</h3>
    ${sections}
-   <div class="info">
-    <strong>முக்கியக் கருத்து</strong>
-    <p>இந்தப் பாடத்தின் கருத்துகளை வரலாறு, இலக்கியம், பண்பாடு மற்றும் நவீன அறிவியல் ஆகியவற்றுடன் தொடர்புபடுத்திப் புரிந்துகொள்ள வேண்டும்.</p>
+   <div class="deep-study">
+    <span class="lesson-kicker">DEEP LEARNING · கருத்தை ஆழமாக அணுகுதல்</span>
+    <h4>இந்தப் பாடத்தின் கருத்துகளை எவ்வாறு இணைத்துப் புரிந்துகொள்வது?</h4>
+    <p>${studyContext}</p>
+    <p>பாடத்தில் இடம்பெறும் ஒவ்வொரு துணைத்தலைப்பையும் தனித்தனியாக மனப்பாடம் செய்வதற்குப் பதிலாக, அவை ஒன்றுக்கொன்று எவ்வாறு தொடர்புபடுகின்றன என்பதைப் புரிந்துகொள்ளுங்கள். <strong>அடிப்படைக் கருத்து → விளக்கம் → சான்று அல்லது எடுத்துக்காட்டு → சமூக / வரலாற்று முக்கியத்துவம்</strong> என்ற வரிசையில் உங்கள் குறிப்புகளை அமைத்தால், குறுவினாக்களுக்கும் விரிவான விடைகளுக்கும் ஒரே படிப்பு உதவும்.</p>
+    <p><strong>சுய ஆய்வுக் கேள்வி:</strong> “இந்தப் பாடத்தின் மையக் கருத்து என்ன? அது எந்தச் சூழலில் உருவானது? அதற்கான ஆதாரம் அல்லது எடுத்துக்காட்டு எது? இன்றைய காலத்தில் அதைப் புரிந்துகொள்வதன் பயன் என்ன?” — இந்த நான்கு கேள்விகளுக்கும் உங்கள் சொற்களில் பதில் எழுதிப் பாருங்கள்.</p>
    </div>
-   <h3>முக்கியமான தகவல்கள்</h3>
-   <ul>${facts}</ul>
-   <h3>பாடச் சுருக்கம் மற்றும் தேர்வுத் தயாரிப்பு</h3>
-   <p>இந்தப் பாடத்தின் மையக் கருத்துகளை வரையறை, விளக்கம், எடுத்துக்காட்டு மற்றும் அதன் வரலாற்று அல்லது சமூக முக்கியத்துவம் என்ற நான்கு அடுக்குகளில் நினைவில் கொள்ளவும். ஒரு மதிப்பெண் வினாக்களுக்கு முக்கியச் சொற்களையும், இரண்டு மதிப்பெண் வினாக்களுக்கு இரண்டு தெளிவான கருத்துகளையும், பதினான்கு மதிப்பெண் வினாக்களுக்கு அறிமுகம், துணைத்தலைப்புகள், விளக்கங்கள், எடுத்துக்காட்டுகள் மற்றும் முடிவுரையையும் தயாரிக்கவும்.</p>
+   <h3>முக்கியமான தகவல்கள் மற்றும் நினைவுக் குறிப்புகள்</h3>
+   <div class="fact-grid">${facts}</div>
+   <h3>தேர்வுக்கான கருத்து ஒழுங்கமைப்பு</h3>
+   <div class="study-method">
+    <div><strong>01 · ஒரு மதிப்பெண்</strong><span>வரையறைகள், பெயர்கள், ஆண்டுகள், முக்கியச் சொற்கள் மற்றும் நேரடி உண்மைகளைத் தெளிவாக நினைவில் கொள்ளுங்கள்.</span></div>
+    <div><strong>02 · இரண்டு மதிப்பெண்</strong><span>சுருக்கமான விளக்கம், இரண்டு முக்கிய அம்சங்கள், பொருத்தமான எடுத்துக்காட்டு ஆகியவற்றை எழுதப் பழகுங்கள்.</span></div>
+    <div><strong>14 · பதினான்கு மதிப்பெண்</strong><span>அறிமுகம், துணைத்தலைப்புகள், விளக்கங்கள், ஆதாரங்கள் / எடுத்துக்காட்டுகள், முக்கியத்துவம் மற்றும் முடிவுரை என்ற கட்டமைப்பைப் பின்பற்றுங்கள்.</span></div>
+   </div>
+   <h3>பாடச் சுருக்கம்</h3>
+   <p>இந்தப் பாடத்தின் முக்கியப் பகுதிகள்: ${sectionNames}. இத்தலைப்புகளின் அடிப்படைக் கருத்துகளையும் மேலே கொடுக்கப்பட்ட முக்கியக் குறிப்புகளையும் மீண்டும் வாசித்து, ஒவ்வொரு தலைப்பையும் உங்கள் சொற்களில் இரண்டு அல்லது மூன்று வாக்கியங்களில் விளக்கிப் பாருங்கள்.</p>
+   <div class="info"><strong>கற்றல் நினைவூட்டல்</strong><p>பாடத்தை முழுமையாகப் படித்த பிறகு வினாடி வினாவை முயற்சி செய்யுங்கள். தவறான விடைகளுக்கான விளக்கங்களைப் படித்து, தேவையான தலைப்புகளுக்குத் திரும்பி மறுபயிற்சி செய்யுங்கள்.</p></div>
   </div>
-
   <div class="card">
-   <h3>பாட நிறைவு</h3>
-   <p class="muted">பாடத்தை முழுமையாகப் படித்த பிறகு நிறைவு எனக் குறிக்கவும்.</p>
-   <button class="action" onclick="completeLesson(${uid},${lid})">✓ பாடத்தை நிறைவு செய்</button>
+   <h3>பாட நிறைவு மற்றும் அறிவுத் தேர்வு</h3>
+   <p class="muted">பாடத்தின் அனைத்து தலைப்புகளையும் படித்து, முக்கியக் குறிப்புகளைப் புரிந்துகொண்ட பிறகு நிறைவு எனக் குறிக்கவும். வினாடி வினாவில் தேர்ச்சி பெற்றால் உங்கள் முன்னேற்றம் தானாகச் சேமிக்கப்படும்.</p>
+   <button class="action" onclick="completeLesson(${uid},${lid})">${completed?"✓ பாடம் நிறைவு செய்யப்பட்டது":"✓ பாடத்தை நிறைவு செய்"}</button>
    <button class="action secondary" onclick="startQuiz(${uid},${lid})">வினாடி வினா தொடங்கு →</button>
+   <button class="action secondary" onclick="backToUnit()">அலகிற்குத் திரும்பு</button>
   </div>
-
   <div id="quizArea"></div>
  `;
-
  window.scrollTo({top:0,behavior:"smooth"});
 }
 

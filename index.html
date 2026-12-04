@@ -1,2413 +1,325 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101311">
-
-<title>GURUKULAM | Tamil Heritage & Knowledge</title>
-
-<meta name="description" content="GURUKULAM — A digital academic platform exploring Tamil language, literature, heritage, history, science and technology.">
-
+<meta name="theme-color" content="#102B23">
+<meta name="description" content="GURUKULAM — தமிழர் மொழி, இலக்கியம், வரலாறு, கலை, பண்பாடு, அறிவியல் மற்றும் தொழில்நுட்பத்தை ஆழமாகக் கற்கும் டிஜிட்டல் கல்வித் தளம்.">
+<title>GURUKULAM — தமிழர் மரபு · அறிவு · ஆய்வு</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-    --bg: #101311;
-    --bg-soft: #151a17;
-    --surface: #1a211d;
-    --surface-2: #202923;
-    --surface-3: #26312a;
-
-    --text: #e9e9df;
-    --muted: #a0aaa0;
-    --subtle: #778178;
-
-    --accent: #b49a68;
-    --accent-light: #d7c39b;
-    --accent-dark: #796745;
-
-    --line: rgba(215,195,155,.17);
-    --line-strong: rgba(215,195,155,.34);
-
-    --green: #8eaa91;
-    --red: #bc7770;
-
-    --container: 1280px;
-    --sans: "Manrope", "Noto Sans Tamil", sans-serif;
-    --tamil: "Noto Sans Tamil", sans-serif;
-    --serif: "Noto Serif Tamil", serif;
-
-    --shadow: 0 24px 70px rgba(0,0,0,.28);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--tamil);
-    line-height: 1.8;
-    overflow-x: hidden;
-}
-
-body, button, input {
-    font-family: var(--tamil);
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    cursor: pointer;
-}
-
-img {
-    display: block;
-    width: 100%;
-}
-
-::selection {
-    background: var(--accent);
-    color: #101311;
-}
-
-.container {
-    width: min(var(--container), 90%);
-    margin: auto;
-}
-
-.english {
-    font-family: var(--sans);
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
-
-.eyebrow::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: var(--accent);
-}
-
-.section-heading {
-    max-width: 760px;
-    margin-bottom: 48px;
-}
-
-.section-heading h2 {
-    margin-top: 14px;
-    color: var(--text);
-    font-size: clamp(27px, 3.4vw, 43px);
-    line-height: 1.55;
-    font-weight: 600;
-}
-
-.section-heading p {
-    margin-top: 14px;
-    max-width: 680px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 2;
-}
-
-.section-number {
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-/* ================= HEADER ================= */
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    height: 82px;
-
-    background: rgba(16,19,17,.94);
-    backdrop-filter: blur(20px);
-
-    border-bottom: 1px solid var(--line);
-}
-
-.header-inner {
-    width: min(var(--container), 90%);
-    height: 100%;
-    margin: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-width: 205px;
-}
-
-.brand-mark {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-
-    border: 1px solid var(--accent-dark);
-    color: var(--accent-light);
-    font-family: var(--serif);
-    font-size: 21px;
-}
-
-.brand-name {
-    display: block;
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    line-height: 1.3;
-}
-
-.brand-subtitle {
-    display: block;
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: .5px;
-}
-
-.main-nav {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-}
-
-.main-nav a {
-    position: relative;
-    color: #c0c8bf;
-    font-size: 12px;
-    transition: color .25s ease;
-}
-
-.main-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -8px;
-    width: 0;
-    height: 1px;
-    background: var(--accent);
-    transition: width .25s ease;
-}
-
-.main-nav a:hover {
-    color: var(--accent-light);
-}
-
-.main-nav a:hover::after {
-    width: 100%;
-}
-
-.header-cta {
-    padding: 10px 17px;
-    border: 1px solid var(--line-strong);
-    color: var(--accent-light);
-    font-size: 11px;
-    transition: .25s;
-    white-space: nowrap;
-}
-
-.header-cta:hover {
-    background: var(--accent);
-    color: #111510;
-}
-
-.nav-toggle {
-    display: none;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--accent-light);
-    padding: 8px 12px;
-    font-size: 20px;
-}
-
-/* ================= HERO ================= */
-
-.hero {
-    min-height: 690px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-
-    border-bottom: 1px solid var(--line);
-    background: #111713;
-}
-
-.hero-image {
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        linear-gradient(90deg,
-            rgba(13,18,15,.99) 0%,
-            rgba(13,18,15,.94) 38%,
-            rgba(13,18,15,.64) 68%,
-            rgba(13,18,15,.48) 100%
-        ),
-        linear-gradient(0deg,
-            var(--bg),
-            transparent 24%,
-            transparent 80%,
-            rgba(16,19,17,.45)
-        ),
-        url("https://images.unsplash.com/photo-1600100397608-f010e0a4b0c2?auto=format&fit=crop&w=2200&q=90");
-
-    background-size: cover;
-    background-position: center;
-    transform: scale(1.02);
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    right: 7%;
-    top: 12%;
-    width: 280px;
-    height: 280px;
-    border: 1px solid rgba(215,195,155,.14);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    width: min(var(--container), 90%);
-    margin: auto;
-    padding: 95px 0 105px;
-    max-width: var(--container);
-}
-
-.hero-content-inner {
-    max-width: 760px;
-}
-
-.hero-kicker {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 29px;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.hero-kicker span {
-    height: 1px;
-    width: 40px;
-    background: var(--accent);
-}
-
-.hero h1 {
-    color: #f0eee5;
-    font-family: var(--serif);
-    font-size: clamp(42px, 6vw, 76px);
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: -.5px;
-}
-
-.hero h1 span {
-    display: block;
-    color: var(--accent-light);
-}
-
-.hero-description {
-    max-width: 650px;
-    margin-top: 24px;
-    color: #c1c9bf;
-    font-size: 15px;
-    line-height: 2.2;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 36px;
-}
-
-.btn {
-    min-height: 49px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 12px 22px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .3s ease;
-}
-
-.btn-primary {
-    background: var(--accent-light);
-    color: #161b17;
-    border: 1px solid var(--accent-light);
-}
-
-.btn-primary:hover {
-    background: #e7d7b6;
-    transform: translateY(-3px);
-}
-
-.btn-outline {
-    border: 1px solid rgba(215,195,155,.42);
-    color: var(--accent-light);
-    background: rgba(15,20,17,.45);
-}
-
-.btn-outline:hover {
-    background: rgba(215,195,155,.1);
-    border-color: var(--accent-light);
-}
-
-.hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 34px;
-    margin-top: 58px;
-    padding-top: 25px;
-    border-top: 1px solid rgba(215,195,155,.18);
-}
-
-.hero-meta-item strong {
-    display: block;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 26px;
-    font-weight: 600;
-}
-
-.hero-meta-item span {
-    color: #aab4a9;
-    font-size: 11px;
-}
-
-.hero-index {
-    position: absolute;
-    right: 7%;
-    bottom: 38px;
-    color: rgba(215,195,155,.62);
-    font-family: var(--sans);
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-/* ================= ACADEMIC INTRO ================= */
-
-.intro-section {
-    padding: 105px 0;
-    background: var(--bg-soft);
-}
-
-.intro-layout {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: 70px;
-}
-
-.intro-copy h2 {
-    margin-top: 17px;
-    font-size: clamp(27px,3.2vw,41px);
-    line-height: 1.65;
-    font-weight: 600;
-}
-
-.intro-copy p {
-    margin-top: 20px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 2.2;
-}
-
-.intro-visual {
-    position: relative;
-    min-height: 370px;
-    overflow: hidden;
-    background: var(--surface);
-}
-
-.intro-visual img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(.55) brightness(.72);
-}
-
-.intro-visual::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg,rgba(12,17,14,.8),transparent 65%);
-}
-
-.visual-caption {
-    position: absolute;
-    z-index: 2;
-    left: 25px;
-    bottom: 24px;
-}
-
-.visual-caption span {
-    display: block;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.visual-caption strong {
-    display: block;
-    margin-top: 8px;
-    color: white;
-    font-size: 19px;
-    font-weight: 500;
-}
-
-/* ================= CURRICULUM ================= */
-
-.curriculum-section {
-    padding: 110px 0;
-    background: var(--bg);
-}
-
-.curriculum-topline {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 48px;
-}
-
-.curriculum-topline .section-heading {
-    margin-bottom: 0;
-}
-
-.curriculum-note {
-    max-width: 260px;
-    padding: 15px 18px;
-    border-left: 2px solid var(--accent);
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-.curriculum-group {
-    margin-bottom: 75px;
-}
-
-.group-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 20px 24px;
-    margin-bottom: 25px;
-
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
-}
-
-.group-header h3 {
-    margin-top: 5px;
-    color: var(--text);
-    font-size: 19px;
-    font-weight: 600;
-}
-
-.group-header p {
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.group-tag {
-    padding: 8px 12px;
-    border: 1px solid var(--line-strong);
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 9px;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.unit-grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 18px;
-}
-
-.unit-card {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: transform .3s,border-color .3s,background .3s;
-}
-
-.unit-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--line-strong);
-    background: var(--surface-2);
-}
-
-.unit-image {
-    height: 175px;
-    overflow: hidden;
-    position: relative;
-    background: var(--surface-3);
-}
-
-.unit-image img {
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(.55) brightness(.78);
-    transition: transform .6s,filter .4s;
-}
-
-.unit-card:hover .unit-image img {
-    transform: scale(1.045);
-    filter: saturate(.8) brightness(.9);
-}
-
-.unit-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg,rgba(16,19,17,.65),transparent 65%);
-}
-
-.unit-image-label {
-    position: absolute;
-    z-index: 2;
-    left: 17px;
-    bottom: 12px;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.unit-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 22px;
-}
-
-.unit-number {
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.unit-content h4 {
-    margin-top: 11px;
-    color: var(--text);
-    font-size: 17px;
-    line-height: 1.8;
-    font-weight: 600;
-}
-
-.unit-content p {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-}
-
-.unit-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 22px;
-}
-
-.unit-footer span {
-    color: var(--subtle);
-    font-family: var(--sans);
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-.unit-link {
-    color: var(--accent-light);
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.unit-link:hover {
-    color: white;
-}
-
-.supplementary-group {
-    padding-top: 15px;
-}
-
-/* ================= LEARNING EXPERIENCE ================= */
-
-.learning-section {
-    padding: 105px 0;
-    background: var(--bg-soft);
-}
-
-.learning-grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 17px;
-}
-
-.learning-card {
-    padding: 28px;
-    min-height: 225px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-}
-
-.learning-card .card-index {
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.learning-card h3 {
-    margin-top: 22px;
-    color: var(--text);
-    font-size: 17px;
-    font-weight: 600;
-}
-
-.learning-card p {
-    margin-top: 11px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-}
-
-/* ================= ASSESSMENT ================= */
-
-.assessment-section {
-    position: relative;
-    overflow: hidden;
-    padding: 105px 0;
-    background:
-        linear-gradient(110deg,#1b241e,#121814 70%);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.assessment-layout {
-    display: grid;
-    grid-template-columns: 1fr .9fr;
-    gap: 65px;
-    align-items: center;
-}
-
-.assessment-copy h2 {
-    margin-top: 15px;
-    font-size: clamp(28px,3.5vw,43px);
-    font-weight: 600;
-    line-height: 1.6;
-}
-
-.assessment-copy p {
-    margin-top: 17px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2.1;
-    max-width: 600px;
-}
-
-.assessment-types {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
-    margin-top: 32px;
-}
-
-.assessment-type {
-    padding: 18px 15px;
-    background: rgba(10,15,12,.4);
-    border: 1px solid var(--line);
-}
-
-.assessment-type strong {
-    display: block;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 25px;
-    font-weight: 600;
-}
-
-.assessment-type span {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.7;
-}
-
-.assessment-panel {
-    padding: 28px;
-    background: rgba(12,17,14,.6);
-    border: 1px solid var(--line-strong);
-}
-
-.assessment-panel h3 {
-    color: var(--accent-light);
-    font-size: 17px;
-    font-weight: 600;
-}
-
-.assessment-panel p {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-}
-
-.assessment-list {
-    margin-top: 22px;
-    list-style: none;
-}
-
-.assessment-list li {
-    padding: 13px 0;
-    border-top: 1px solid var(--line);
-    color: #c5cec4;
-    font-size: 12px;
-}
-
-.assessment-list span {
-    float: right;
-    color: var(--accent-light);
-    font-family: var(--sans);
-}
-
-/* ================= STUDENT PROGRESS ================= */
-
-.progress-section {
-    padding: 100px 0;
-    background: var(--bg);
-}
-
-.progress-heading {
-    text-align: center;
-    margin: 0 auto 42px;
-}
-
-.progress-heading .section-heading {
-    margin: auto;
-}
-
-.progress-panel {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    border: 1px solid var(--line);
-    background: var(--surface);
-}
-
-.progress-item {
-    padding: 28px 20px;
-    text-align: center;
-    border-right: 1px solid var(--line);
-}
-
-.progress-item:last-child {
-    border-right: 0;
-}
-
-.progress-item span {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.progress-item strong {
-    display: block;
-    margin-top: 9px;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 27px;
-    font-weight: 600;
-}
-
-.progress-track {
-    height: 5px;
-    margin-top: 27px;
-    background: #303a32;
-    overflow: hidden;
-}
-
-.progress-fill {
-    width: 0;
-    height: 100%;
-    background: var(--accent);
-    transition: width .6s ease;
-}
-
-.progress-caption {
-    margin-top: 11px;
-    color: var(--muted);
-    text-align: right;
-    font-family: var(--sans);
-    font-size: 10px;
-}
-
-/* ================= HERITAGE ARCHIVE ================= */
-
-.archive-section {
-    padding: 100px 0;
-    background: var(--bg-soft);
-}
-
-.archive-grid {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 16px;
-}
-
-.archive-card {
-    min-height: 230px;
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    padding: 22px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    position: relative;
-    overflow: hidden;
-    transition: border-color .3s;
-}
-
-.archive-card:hover {
-    border-color: var(--line-strong);
-}
-
-.archive-card .archive-index {
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.archive-card h3 {
-    margin-top: 12px;
-    color: var(--text);
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.archive-card p {
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-/* ================= CREDITS ================= */
-
-.credits-section {
-    padding: 105px 0;
-    background: var(--bg);
-}
-
-.credits-intro {
-    max-width: 720px;
-    margin-bottom: 40px;
-}
-
-.credits-grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 17px;
-}
-
-.credit-card {
-    padding: 28px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-}
-
-.credit-role {
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.credit-card h3 {
-    margin-top: 14px;
-    color: var(--text);
-    font-size: 17px;
-    font-weight: 600;
-}
-
-.credit-card p {
-    margin-top: 9px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 2;
-}
-
-.developer-block {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    margin-top: 18px;
-    padding: 28px;
-    background: #1c241f;
-    border: 1px solid var(--line-strong);
-}
-
-.developer-block h3 {
-    margin-top: 7px;
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 21px;
-    letter-spacing: 1px;
-}
-
-.developer-block p {
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.developer-mark {
-    color: rgba(215,195,155,.55);
-    font-family: var(--sans);
-    font-size: 34px;
-    letter-spacing: 5px;
-}
-
-/* ================= FOOTER ================= */
-
-.site-footer {
-    padding: 35px 0;
-    background: #0c100e;
-    border-top: 1px solid var(--line);
-}
-
-.footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.footer-brand {
-    color: var(--accent-light);
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.footer-text {
-    color: var(--muted);
-    font-size: 10px;
-    text-align: center;
-}
-
-.footer-copy {
-    color: var(--subtle);
-    font-family: var(--sans);
-    font-size: 10px;
-}
-
-/* ================= INTERACTIONS ================= */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.back-top {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 50;
-
-    width: 43px;
-    height: 43px;
-
-    display: grid;
-    place-items: center;
-
-    background: var(--surface-2);
-    border: 1px solid var(--line-strong);
-    color: var(--accent-light);
-    font-size: 18px;
-
-    opacity: 0;
-    visibility: hidden;
-    transition: .3s;
-}
-
-.back-top.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-:focus-visible {
-    outline: 2px solid var(--accent-light);
-    outline-offset: 4px;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:1050px) {
-    .main-nav {
-        gap: 16px;
-    }
-
-    .main-nav a {
-        font-size: 11px;
-    }
-
-    .unit-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
-    .archive-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
-    .intro-layout {
-        gap: 35px;
-    }
-}
-
-@media(max-width:800px) {
-    .site-header {
-        height: 72px;
-    }
-
-    .nav-toggle {
-        display: block;
-    }
-
-    .main-nav {
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        padding: 12px 5% 20px;
-        background: #131a15;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .main-nav.open {
-        display: flex;
-    }
-
-    .main-nav a {
-        padding: 13px 0;
-        border-bottom: 1px solid var(--line);
-        font-size: 13px;
-    }
-
-    .main-nav a::after {
-        display: none;
-    }
-
-    .header-cta {
-        display: none;
-    }
-
-    .hero {
-        min-height: 650px;
-    }
-
-    .hero-content {
-        padding: 80px 0;
-    }
-
-    .hero::after {
-        width: 180px;
-        height: 180px;
-        right: -70px;
-    }
-
-    .intro-layout,
-    .assessment-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .intro-visual {
-        min-height: 310px;
-    }
-
-    .curriculum-topline {
-        display: block;
-    }
-
-    .curriculum-note {
-        margin-top: 25px;
-        max-width: 100%;
-    }
-
-    .learning-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
-    .progress-panel {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
-    .progress-item:nth-child(2) {
-        border-right: 0;
-    }
-
-    .progress-item:nth-child(-n+2) {
-        border-bottom: 1px solid var(--line);
-    }
-
-    .credits-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-inner {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-@media(max-width:560px) {
-    .container,
-    .header-inner,
-    .hero-content {
-        width: 90%;
-    }
-
-    .brand {
-        min-width: 0;
-    }
-
-    .brand-name {
-        font-size: 15px;
-    }
-
-    .brand-mark {
-        width: 37px;
-        height: 37px;
-    }
-
-    .hero {
-        min-height: 680px;
-    }
-
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    .hero-description {
-        font-size: 13px;
-    }
-
-    .hero-meta {
-        gap: 23px;
-    }
-
-    .hero-meta-item strong {
-        font-size: 22px;
-    }
-
-    .section-heading h2 {
-        font-size: 27px;
-    }
-
-    .intro-section,
-    .curriculum-section,
-    .learning-section,
-    .assessment-section,
-    .progress-section,
-    .archive-section,
-    .credits-section {
-        padding: 75px 0;
-    }
-
-    .unit-grid,
-    .learning-grid,
-    .archive-grid,
-    .credits-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .unit-image {
-        height: 190px;
-    }
-
-    .group-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .assessment-types {
-        grid-template-columns: 1fr;
-    }
-
-    .assessment-type {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-    }
-
-    .assessment-type span {
-        margin: 0;
-        text-align: right;
-    }
-
-    .progress-item {
-        padding: 22px 10px;
-    }
-
-    .progress-item strong {
-        font-size: 23px;
-    }
-
-    .developer-block {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .developer-mark {
-        font-size: 24px;
-    }
-
-    .hero-index {
-        right: 5%;
-        font-size: 8px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-    }
-}
+:root{
+ --forest:#102B23;--emerald:#174638;--card:#1C4034;--card2:#224B3D;
+ --gold:#C5A15B;--gold2:#D9B978;--ivory:#F4F0E5;--sage:#B9C7BB;
+ --muted:#91A69A;--line:rgba(197,161,91,.22);--line2:rgba(197,161,91,.42);
+ --sans:"DM Sans","Noto Sans Tamil",sans-serif;
+ --tamil:"Noto Sans Tamil",sans-serif;--serif:"Noto Serif Tamil",serif;
+ --max:1220px;--shadow:0 24px 70px rgba(0,0,0,.24)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--forest);color:var(--ivory);font-family:var(--tamil);line-height:1.85;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{max-width:100%;display:block}
+::selection{background:var(--gold);color:var(--forest)}
+.container{width:min(var(--max),90%);margin:auto}
+.english{font-family:var(--sans)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font:700 10px var(--sans);letter-spacing:2.5px;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.section{padding:100px 0}
+.section.alt{background:#132F26}
+.section-head{max-width:740px;margin-bottom:42px}
+.section-head h2{font-size:clamp(27px,3.5vw,43px);line-height:1.55;font-weight:600;margin-top:13px}
+.section-head p{color:var(--sage);font-size:13px;line-height:2.1;margin-top:13px}
+header{height:78px;position:sticky;top:0;z-index:100;background:rgba(16,43,35,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.header-inner{height:100%;width:min(var(--max),90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:210px}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font:600 20px var(--serif);background:linear-gradient(145deg,rgba(197,161,91,.13),transparent)}
+.brand-name{display:block;font:800 18px var(--sans);letter-spacing:3px;color:var(--ivory);line-height:1.2}
+.brand-sub{display:block;color:var(--sage);font-size:9px;margin-top:4px;letter-spacing:.4px}
+nav{display:flex;align-items:center;gap:25px}
+nav a{font-size:11px;color:#D6DED5;transition:.2s}
+nav a:hover{color:var(--gold2)}
+.header-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 18px;border:1px solid var(--gold);font-size:11px;font-weight:700;transition:.25s}
+.header-cta{color:var(--gold2);white-space:nowrap}
+.header-cta:hover,.btn-outline:hover{background:rgba(197,161,91,.12)}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--line2);color:var(--gold2);padding:8px 12px;font-size:19px}
+.hero{position:relative;min-height:690px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:
+ linear-gradient(90deg,rgba(10,35,27,.98) 0%,rgba(10,35,27,.92) 42%,rgba(10,35,27,.52) 100%),
+ linear-gradient(0deg,var(--forest),transparent 30%),
+ url("https://images.unsplash.com/photo-1600100397608-f010e0a4b0c2?auto=format&fit=crop&w=2200&q=90") center/cover}
+.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(217,185,120,.18);border-radius:50%;right:5%;top:13%;box-shadow:0 0 0 34px rgba(217,185,120,.025),0 0 0 68px rgba(217,185,120,.02);pointer-events:none}
+.hero-inner{position:relative;z-index:1;width:min(var(--max),90%);margin:auto;padding:95px 0}
+.hero-copy{max-width:780px}
+.kicker{color:var(--gold2);font:700 10px var(--sans);letter-spacing:3px;display:flex;align-items:center;gap:13px}
+.kicker:before{content:"";height:1px;width:35px;background:var(--gold)}
+.hero h1{font:600 clamp(40px,6vw,76px)/1.55 var(--serif);margin-top:25px;letter-spacing:-.5px}
+.hero h1 span{display:block;color:var(--gold2)}
+.hero-desc{max-width:680px;color:#D0D9CF;font-size:14px;line-height:2.2;margin-top:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.btn-primary{background:var(--gold2);color:#142D24;border-color:var(--gold2)}
+.btn-primary:hover{background:#E6CD9B;transform:translateY(-2px)}
+.btn-outline{color:var(--gold2);background:rgba(16,43,35,.3);border-color:var(--line2)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:53px;padding-top:23px;border-top:1px solid var(--line);max-width:630px}
+.stat strong{display:block;font:600 27px var(--sans);color:var(--gold2)}
+.stat span{font-size:10px;color:var(--sage)}
+.hero-index{position:absolute;right:5%;bottom:28px;color:rgba(217,185,120,.7);font:10px var(--sans);letter-spacing:2px}
+.intro-grid{display:grid;grid-template-columns:1fr .9fr;gap:65px;align-items:center}
+.intro-copy h2{font-size:clamp(27px,3.4vw,42px);line-height:1.7;font-weight:600;margin-top:16px}
+.intro-copy p{color:var(--sage);font-size:13px;line-height:2.2;margin-top:17px}
+.intro-image{height:390px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.intro-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.68) brightness(.72)}
+.intro-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,35,27,.85),transparent 65%)}
+.image-caption{position:absolute;z-index:1;left:25px;bottom:22px}
+.image-caption span{font:10px var(--sans);letter-spacing:2px;color:var(--gold2)}
+.image-caption strong{display:block;font-size:18px;margin-top:6px}
+.curriculum-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:42px}
+.curriculum-top .section-head{margin:0}
+.curriculum-note{max-width:260px;padding:14px 17px;border-left:2px solid var(--gold);background:var(--card);color:var(--sage);font-size:11px;line-height:1.9}
+.group{margin-top:35px}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 23px;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold)}
+.group-head .label{font:700 10px var(--sans);letter-spacing:2px;color:var(--gold2)}
+.group-head h3{font-size:19px;font-weight:600;margin-top:5px}
+.group-head p{color:var(--sage);font-size:11px;margin-top:3px}
+.group-tag{border:1px solid var(--line2);padding:7px 11px;color:var(--gold2);font:10px var(--sans);letter-spacing:1px;white-space:nowrap}
+.unit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.unit-card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);transition:.3s;overflow:hidden}
+.unit-card:hover{transform:translateY(-5px);border-color:var(--line2);background:var(--card2)}
+.unit-photo{height:165px;position:relative;overflow:hidden;background:#1B4033}
+.unit-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.65) brightness(.75);transition:.5s}
+.unit-card:hover .unit-photo img{transform:scale(1.05);filter:saturate(.9) brightness(.9)}
+.unit-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,37,29,.7),transparent 65%)}
+.unit-photo span{position:absolute;z-index:1;left:16px;bottom:12px;color:var(--gold2);font:10px var(--sans);letter-spacing:1.5px}
+.unit-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.unit-no{font:700 10px var(--sans);letter-spacing:2px;color:var(--gold)}
+.unit-body h4{font-size:16px;line-height:1.8;margin-top:8px;font-weight:600}
+.unit-body p{font-size:11px;color:var(--sage);line-height:2;margin-top:9px}
+.unit-foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.unit-foot small{font:9px var(--sans);letter-spacing:1px;color:var(--muted)}
+.unit-foot a{font-size:11px;color:var(--gold2);font-weight:700}
+.learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature{padding:25px;min-height:205px;background:var(--card);border:1px solid var(--line);transition:.25s}
+.feature:hover{border-color:var(--line2);transform:translateY(-3px)}
+.feature-index{font:700 10px var(--sans);letter-spacing:2px;color:var(--gold)}
+.feature h3{font-size:16px;margin-top:18px;font-weight:600}
+.feature p{font-size:11px;color:var(--sage);line-height:2;margin-top:9px}
+.assessment{background:linear-gradient(110deg,#174638,#102B23 72%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.assess-grid{display:grid;grid-template-columns:1fr .85fr;gap:60px;align-items:center}
+.assess-copy h2{font-size:clamp(28px,3.5vw,42px);line-height:1.6;margin-top:14px}
+.assess-copy p{color:var(--sage);font-size:13px;line-height:2.1;margin-top:14px}
+.mark-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.mark{padding:15px;background:rgba(10,35,27,.5);border:1px solid var(--line)}
+.mark strong{display:block;font:600 25px var(--sans);color:var(--gold2)}
+.mark span{display:block;color:var(--sage);font-size:10px;margin-top:4px}
+.assess-panel{padding:27px;background:rgba(10,35,27,.55);border:1px solid var(--line2)}
+.assess-panel h3{font-size:17px;color:var(--gold2)}
+.assess-panel p{color:var(--sage);font-size:11px;line-height:2;margin-top:8px}
+.assess-panel ul{list-style:none;margin-top:18px}
+.assess-panel li{padding:11px 0;border-top:1px solid var(--line);font-size:11px;color:#D5DED3}
+.assess-panel li span{float:right;color:var(--gold2);font-family:var(--sans)}
+.progress-panel{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card)}
+.progress-item{text-align:center;padding:24px 15px;border-right:1px solid var(--line)}
+.progress-item:last-child{border:0}
+.progress-item strong{display:block;font:600 26px var(--sans);color:var(--gold2)}
+.progress-item span{font-size:10px;color:var(--sage)}
+.progress-note{margin-top:15px;color:var(--muted);font-size:10px;text-align:center}
+.archive-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.archive-card{min-height:205px;padding:20px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#1C4034,#142F26);border:1px solid var(--line);transition:.25s}
+.archive-card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.archive-card span{font:10px var(--sans);letter-spacing:2px;color:var(--gold)}
+.archive-card h3{font-size:15px;margin-top:10px}
+.archive-card p{font-size:10px;line-height:1.9;color:var(--sage);margin-top:7px}
+.closing{padding:65px 0;text-align:center;background:linear-gradient(135deg,#1C4034,#102B23);border-top:1px solid var(--line)}
+.closing h2{font:600 clamp(24px,3vw,36px)/1.7 var(--serif);color:var(--gold2)}
+.closing p{font-size:12px;color:var(--sage);margin:10px auto 22px;max-width:600px}
+footer{padding:28px 0;background:#0C211A;border-top:1px solid var(--line)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-brand{font:800 15px var(--sans);letter-spacing:3px;color:var(--gold2)}
+.footer-copy{font-size:10px;color:var(--muted);text-align:center}
+.footer-top{font-size:11px;color:var(--gold2)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.back-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;z-index:30;background:var(--card);border:1px solid var(--line2);color:var(--gold2);font-size:18px;opacity:0;visibility:hidden;transition:.25s}
+.back-top.show{opacity:1;visibility:visible}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+@media(max-width:1000px){nav{gap:14px}nav a{font-size:10px}.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-grid{grid-template-columns:repeat(2,1fr)}.intro-grid{gap:35px}}
+@media(max-width:800px){
+ header{height:70px}.menu-toggle{display:block}
+ nav{display:none;position:absolute;top:70px;left:0;right:0;background:#123329;border-bottom:1px solid var(--line);padding:10px 5% 18px;align-items:stretch;flex-direction:column;gap:0}
+ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+ .header-cta{display:none}.hero{min-height:640px}.hero:after{width:220px;height:220px;right:-70px}
+ .intro-grid,.assess-grid{grid-template-columns:1fr}.intro-image{height:310px}
+ .curriculum-top{display:block}.curriculum-note{margin-top:22px;max-width:none}
+ .learning-grid{grid-template-columns:repeat(2,1fr)}.progress-panel{grid-template-columns:repeat(2,1fr)}
+ .progress-item:nth-child(2){border-right:0}.progress-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:560px){
+ .section{padding:72px 0}.brand{min-width:0}.brand-name{font-size:15px}.brand-mark{width:38px;height:38px}
+ .hero{min-height:680px}.hero h1{font-size:39px}.hero-desc{font-size:12px}.hero-stats{gap:20px}
+ .unit-grid,.learning-grid,.archive-grid{grid-template-columns:1fr}.unit-photo{height:185px}
+ .group-head{align-items:flex-start;flex-direction:column}.mark-grid{grid-template-columns:1fr}
+ .progress-item{padding:20px 8px}.progress-item strong{font-size:22px}
+ .hero-index{font-size:8px;right:5%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-
-<!-- ================= HEADER ================= -->
-
-<header class="site-header">
-    <div class="header-inner">
-
-        <a href="#home" class="brand" aria-label="GURUKULAM Home">
-            <span class="brand-mark">கு</span>
-            <span>
-                <span class="brand-name">GURUKULAM</span>
-                <span class="brand-subtitle">தமிழர் மரபு · அறிவு · ஆய்வு</span>
-            </span>
-        </a>
-
-        <nav class="main-nav" id="siteNav">
-            <a href="#home">முகப்பு</a>
-            <a href="#about">அறிமுகம்</a>
-            <a href="#curriculum">பாடத்திட்டம்</a>
-            <a href="#learning">கற்றல் முறை</a>
-            <a href="#assessment">மதிப்பீடு</a>
-            <a href="#credits">கல்வி அங்கீகாரம்</a>
-        </nav>
-
-        <a href="learning.html" class="header-cta">
-            ENTER LEARNING CENTRE ↗
-        </a>
-
-        <button class="nav-toggle" id="navToggle"
-                aria-label="Navigation menu"
-                aria-expanded="false">
-            ☰
-        </button>
-
-    </div>
+<header>
+ <div class="header-inner">
+  <a class="brand" href="#home" aria-label="GURUKULAM முகப்பு">
+   <span class="brand-mark">கு</span><span><span class="brand-name">GURUKULAM</span><span class="brand-sub">தமிழர் மரபு · அறிவு · ஆய்வு</span></span>
+  </a>
+  <nav id="siteNav" aria-label="முதன்மை வழிசெலுத்தல்">
+   <a href="#home">முகப்பு</a><a href="#about">அறிமுகம்</a><a href="#curriculum">பாடத்திட்டம்</a><a href="#learning">கற்றல் முறை</a><a href="#assessment">மதிப்பீடு</a><a href="#archive">மரபுக் களஞ்சியம்</a>
+  </nav>
+  <a class="header-cta english" href="learning.html">ENTER LEARNING CENTRE ↗</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="மெனுவைத் திற" aria-expanded="false">☰</button>
+ </div>
 </header>
 
-
 <main>
-
-<!-- ================= HERO ================= -->
-
 <section class="hero" id="home">
-
-    <div class="hero-image"></div>
-
-    <div class="hero-content">
-        <div class="hero-content-inner">
-
-            <div class="hero-kicker english">
-                <span></span>
-                ANCIENT KNOWLEDGE · MODERN ACADEMIC EXPERIENCE
-            </div>
-
-            <h1>
-                காலத்தைக் கடந்த
-                <span>தமிழர் அறிவு மரபு.</span>
-            </h1>
-
-            <p class="hero-description">
-                மொழி, இலக்கியம், வரலாறு, கலை, பண்பாடு, அறிவியல்
-                மற்றும் தொழில்நுட்பம் எனத் தமிழர் நாகரிகத்தின்
-                பல்வேறு பரிமாணங்களை ஆதாரங்களுடனும் விரிவான
-                பாடங்களுடனும் கற்றறியும் டிஜிட்டல் கல்வித் தளம்.
-            </p>
-
-            <div class="hero-actions">
-                <a href="learning.html" class="btn btn-primary">
-                    கற்றல் மையத்திற்குச் செல்
-                    <span>↗</span>
-                </a>
-
-                <a href="#curriculum" class="btn btn-outline">
-                    பாடத்திட்டத்தை ஆராய்
-                    <span>↓</span>
-                </a>
-            </div>
-
-            <div class="hero-meta">
-
-                <div class="hero-meta-item">
-                    <strong>10</strong>
-                    <span>கற்றல் அலகுகள்</span>
-                </div>
-
-                <div class="hero-meta-item">
-                    <strong>05</strong>
-                    <span>பல்கலைக்கழக அலகுகள்</span>
-                </div>
-
-                <div class="hero-meta-item">
-                    <strong>03</strong>
-                    <span>மதிப்பீட்டு நிலைகள்</span>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <div class="hero-index english">
-        GURUKULAM / DIGITAL HERITAGE PLATFORM / 2026
-    </div>
-
+ <div class="hero-inner"><div class="hero-copy">
+  <div class="kicker english">A LIVING ARCHIVE OF TAMIL KNOWLEDGE</div>
+  <h1>மரபின் வேர்களில்<br><span>அறிவின் எதிர்காலம்.</span></h1>
+  <p class="hero-desc">தமிழ்மொழி, இலக்கியம், வரலாறு, கலை, பண்பாடு, அறிவியல் மற்றும் தொழில்நுட்பம் எனத் தமிழர் நாகரிகத்தின் பல்வேறு பரிமாணங்களை ஆழமாகக் கற்றறிய வடிவமைக்கப்பட்ட டிஜிட்டல் கல்வித் தளம்.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="learning.html">கற்றல் மையத்திற்குச் செல் <span>↗</span></a><a class="btn btn-outline" href="#curriculum">பாடத்திட்டத்தை ஆராய் <span>↓</span></a></div>
+  <div class="hero-stats">
+   <div class="stat"><strong>10</strong><span>கற்றல் அலகுகள்</span></div>
+   <div class="stat"><strong>05</strong><span>NIT core units</span></div>
+   <div class="stat"><strong>05</strong><span>விரிவாக்க அலகுகள்</span></div>
+   <div class="stat"><strong>03</strong><span>மதிப்பீட்டு நிலைகள்</span></div>
+  </div>
+ </div></div>
+ <div class="hero-index english">GURUKULAM / IMPERIAL FOREST EDITION / 2026</div>
 </section>
 
-
-<!-- ================= INTRODUCTION ================= -->
-
-<section class="intro-section" id="about">
-
-    <div class="container intro-layout">
-
-        <div class="intro-copy reveal">
-
-            <span class="eyebrow">THE PURPOSE OF GURUKULAM</span>
-
-            <h2>
-                மரபை நினைவுகூர்வதோடு
-                நிற்காமல், அதை அறிவாகப்
-                புரிந்துகொள்வோம்.
-            </h2>
-
-            <p>
-                GURUKULAM என்பது தமிழர் வரலாறு மற்றும்
-                பாரம்பரிய அறிவை ஒழுங்கமைக்கப்பட்ட கற்றல்
-                அனுபவமாக வழங்கும் ஒரு கல்வி முயற்சியாகும்.
-            </p>
-
-            <p>
-                இலக்கியங்கள், கல்வெட்டுகள், தொல்லியல் சான்றுகள்,
-                கலை வடிவங்கள் மற்றும் தொழில்நுட்ப வளர்ச்சியை
-                ஒன்றோடொன்று தொடர்புபடுத்தி அறியும் வகையில்
-                இத்தளம் வடிவமைக்கப்பட்டுள்ளது.
-            </p>
-
-            <p>
-                வரலாற்றை ஆதாரங்களுடன் அணுகுதல், கருத்துகளை
-                விமர்சன ரீதியாகப் புரிந்துகொள்ளுதல் மற்றும்
-                கற்ற அறிவை இன்றைய உலகுடன் தொடர்புபடுத்துதல்
-                ஆகியவையே இதன் முக்கிய நோக்கங்கள்.
-            </p>
-
-        </div>
-
-        <div class="intro-visual reveal">
-
-            <img
-                src="https://images.unsplash.com/photo-1600100397608-f010e0a4b0c2?auto=format&fit=crop&w=1200&q=85"
-                alt="Historical architecture and heritage"
-                loading="lazy"
-            >
-
-            <div class="visual-caption">
-                <span class="english">HERITAGE · HISTORY · KNOWLEDGE</span>
-                <strong>தமிழர் மரபின் தொடர்ச்சியான பயணம்</strong>
-            </div>
-
-        </div>
-
-    </div>
+<section class="section alt" id="about">
+ <div class="container intro-grid">
+  <div class="intro-copy reveal">
+   <span class="eyebrow">THE PURPOSE OF GURUKULAM</span>
+   <h2>மரபை நினைவுகூர்வதோடு நிற்காமல், அதை அறிவாகப் புரிந்துகொள்வோம்.</h2>
+   <p>GURUKULAM என்பது தமிழர் வரலாறு, பண்பாடு மற்றும் பாரம்பரிய அறிவை ஒழுங்கமைக்கப்பட்ட கற்றல் அனுபவமாக வழங்கும் ஒரு தனிப்பட்ட கல்வி முயற்சியாகும்.</p>
+   <p>இலக்கியங்கள், கல்வெட்டுகள், தொல்லியல் சான்றுகள், கலை வடிவங்கள், வாழ்வியல் மரபுகள் மற்றும் தொழில்நுட்ப வளர்ச்சியை ஒன்றோடொன்று தொடர்புபடுத்தி அறியும் வகையில் இத்தளம் அமைக்கப்படுகிறது.</p>
+   <p>ஆதாரங்களுடன் வரலாற்றை அணுகுதல், கருத்துகளை ஆழமாகப் புரிந்துகொள்ளுதல், விமர்சன ரீதியாகச் சிந்தித்தல் மற்றும் கற்ற அறிவை இன்றைய உலகுடன் தொடர்புபடுத்துதல் இதன் நோக்கமாகும்.</p>
+  </div>
+  <div class="intro-image reveal">
+   <img src="https://images.unsplash.com/photo-1600100397608-f010e0a4b0c2?auto=format&fit=crop&w=1200&q=85" alt="தமிழர் பாரம்பரியக் கட்டிடக்கலை" loading="lazy">
+   <div class="image-caption"><span class="english">HERITAGE · HISTORY · KNOWLEDGE</span><strong>தமிழர் மரபின் தொடர்ச்சியான பயணம்</strong></div>
+  </div>
+ </div>
 </section>
 
-
-<!-- ================= CURRICULUM ================= -->
-
-<section class="curriculum-section" id="curriculum">
-
-    <div class="container">
-
-        <div class="curriculum-topline">
-
-            <div class="section-heading reveal">
-                <span class="eyebrow">ACADEMIC CURRICULUM</span>
-
-                <h2>அறிவின் பத்து கற்றல் அலகுகள்</h2>
-
-                <p>
-                    பல்கலைக்கழகத்தின் ஐந்து முக்கிய பாட அலகுகளையும்,
-                    விரிவாக்கப்பட்ட ஐந்து கூடுதல் கற்றல் அலகுகளையும்
-                    ஒரே கற்றல் அமைப்பில் அணுகலாம்.
-                </p>
-            </div>
-
-            <div class="curriculum-note reveal">
-                ஐந்து NIT பாட அலகுகள் மற்றும் ஐந்து
-                GURUKULAM விரிவாக்க அலகுகள் என
-                இரண்டு பிரிவுகளாகப் பாடத்திட்டம்
-                அமைக்கப்பட்டுள்ளது.
-            </div>
-
-        </div>
-
-
-        <!-- OFFICIAL CURRICULUM -->
-
-        <div class="curriculum-group">
-
-            <div class="group-header reveal">
-                <div>
-                    <span class="section-number english">PART 01 / CORE CURRICULUM</span>
-                    <h3>பல்கலைக்கழகப் பாடத்திட்டம்</h3>
-                    <p class="english">U23HS101 · HERITAGE OF TAMILS</p>
-                </div>
-
-                <span class="group-tag english">05 CORE UNITS</span>
-            </div>
-
-
-            <div class="unit-grid">
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80"
-                            alt="Ancient books and literary study"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 01 · LITERATURE</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 01</span>
-
-                        <h4>மொழி மற்றும் இலக்கியம்</h4>
-
-                        <p>
-                            மொழிக்குடும்பங்கள், திராவிட மொழிகள்,
-                            செம்மொழித் தமிழ், சங்க இலக்கியம்,
-                            திருக்குறள், காப்பியங்கள் மற்றும்
-                            நவீனத் தமிழ் இலக்கியம்.
-                        </p>
-
-                        <div class="unit-footer">
-                            <span>CORE CURRICULUM</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80"
-                            alt="Historic stone architecture"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 02 · ART & SCULPTURE</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 02</span>
-
-                        <h4>பாறை ஓவியங்கள், ஓவியக்கலை மற்றும் சிற்பக்கலை</h4>
-
-                        <p>
-                            பாறை ஓவியங்கள், நடுகற்கள், வெண்கலச்
-                            சிற்பங்கள், கோயில் தேர்கள், கிராமத்
-                            தெய்வங்கள் மற்றும் இசைக்கருவிகள்.
-                        </p>
-
-                        <div class="unit-footer">
-                            <span>CORE CURRICULUM</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80"
-                            alt="Cultural performance"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 03 · PERFORMING ARTS</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 03</span>
-
-                        <h4>நாட்டுப்புறக் கலைகள் மற்றும் வீரக்கலைகள்</h4>
-
-                        <p>
-                            தெருக்கூத்து, கரகாட்டம், வில்லுப்பாட்டு,
-                            கணியான் கூத்து, ஒயிலாட்டம், சிலம்பம்,
-                            வளரி மற்றும் பாரம்பரிய விளையாட்டுகள்.
-                        </p>
-
-                        <div class="unit-footer">
-                            <span>CORE CURRICULUM</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80"
-                            alt="Natural landscape"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 04 · THINAI</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 04</span>
-
-                        <h4>தமிழர்களின் திணைக் கோட்பாடு</h4>
-
-                        <p>
-                            ஐந்திணைகள், தாவரங்கள், விலங்குகள்,
-                            அகம், புறம், அறம், சங்ககாலக் கல்வி,
-                            நகரங்கள் மற்றும் கடல் வணிகம்.
-                        </p>
-
-                        <div class="unit-footer">
-                            <span>CORE CURRICULUM</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
-                            alt="Historic public architecture"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 05 · FREEDOM & CULTURE</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 05</span>
-
-                        <h4>இந்திய விடுதலைப் போராட்டத்திற்கும் இந்தியப் பண்பாட்டிற்கும் தமிழர்களின் பங்களிப்பு</h4>
-
-                        <p>
-                            விடுதலைப் போராட்ட வீரர்கள், சுயமரியாதை
-                            இயக்கம், சித்த மருத்துவம், கல்வெட்டுகள்,
-                            ஓலைச்சுவடிகள் மற்றும் அச்சு வரலாறு.
-                        </p>
-
-                        <div class="unit-footer">
-                            <span>CORE CURRICULUM</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-
-
-        <!-- EXTENDED CURRICULUM -->
-
-        <div class="curriculum-group supplementary-group">
-
-            <div class="group-header reveal">
-                <div>
-                    <span class="section-number english">PART 02 / EXTENDED LEARNING</span>
-                    <h3>GURUKULAM விரிவாக்கப்பட்ட பாடத்திட்டம்</h3>
-                    <p>தமிழர் அறிவின் கூடுதல் பரிமாணங்கள்</p>
-                </div>
-
-                <span class="group-tag english">05 EXTENSION UNITS</span>
-            </div>
-
-
-            <div class="unit-grid">
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
-                            alt="Technology and electronics"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 06 · TECHNOLOGY</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 06</span>
-                        <h4>தமிழரும் தொழில்நுட்பமும்</h4>
-                        <p>
-                            நெசவு, உலோகத் தொழில், மண்பாண்டம்,
-                            கட்டிடப் பொறியியல் மற்றும்
-                            பாரம்பரியத் தொழில்நுட்பங்கள்.
-                        </p>
-                        <div class="unit-footer">
-                            <span>EXTENSION</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"
-                            alt="Agricultural landscape"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 07 · AGRICULTURE</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 07</span>
-                        <h4>வேளாண்மை மற்றும் நீர்ப்பாசனத் தொழில்நுட்பம்</h4>
-                        <p>
-                            கல்லணை, நீர்நிலை மேலாண்மை,
-                            பாசன முறைகள், மண் வளம் மற்றும்
-                            நிலைத்த வேளாண்மை.
-                        </p>
-                        <div class="unit-footer">
-                            <span>EXTENSION</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=900&q=80"
-                            alt="Maritime and coastal landscape"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 08 · TRADE & HISTORY</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 08</span>
-                        <h4>சங்ககால வரலாறு மற்றும் வணிகம்</h4>
-                        <p>
-                            மூவேந்தர்கள், பண்டைய நகரங்கள்,
-                            துறைமுகங்கள், ஏற்றுமதி, இறக்குமதி
-                            மற்றும் கடல் வணிகத் தொடர்புகள்.
-                        </p>
-                        <div class="unit-footer">
-                            <span>EXTENSION</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80"
-                            alt="Natural medicinal plants"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 09 · TRADITIONAL KNOWLEDGE</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 09</span>
-                        <h4>மருத்துவம் மற்றும் பாரம்பரிய அறிவியல்</h4>
-                        <p>
-                            சித்த மருத்துவ மரபு, மூலிகை அறிவு,
-                            உணவு மரபுகள் மற்றும் பாரம்பரிய
-                            அறிவின் அறிவியல் அணுகுமுறை.
-                        </p>
-                        <div class="unit-footer">
-                            <span>EXTENSION</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article class="unit-card reveal">
-                    <div class="unit-image">
-                        <img
-                            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
-                            alt="Digital technology and computing"
-                            loading="lazy"
-                        >
-                        <span class="unit-image-label english">UNIT 10 · DIGITAL TAMIL</span>
-                    </div>
-
-                    <div class="unit-content">
-                        <span class="unit-number">அலகு 10</span>
-                        <h4>அறிவியல் தமிழ் மற்றும் கணினித் தமிழ்</h4>
-                        <p>
-                            அறிவியல் சொற்கள், Unicode, தமிழ்
-                            கணினியியல், இயற்கை மொழிச் செயலாக்கம்
-                            மற்றும் செயற்கை நுண்ணறிவு.
-                        </p>
-                        <div class="unit-footer">
-                            <span>EXTENSION</span>
-                            <a class="unit-link" href="learning.html">அலகைக் கற்க →</a>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-
-
-        <div style="text-align:center;margin-top:15px" class="reveal">
-            <a href="learning.html" class="btn btn-primary">
-                முழுமையான கற்றல் மையத்தைத் திற
-                <span>↗</span>
-            </a>
-        </div>
-
-    </div>
+<section class="section" id="curriculum">
+ <div class="container">
+  <div class="curriculum-top">
+   <div class="section-head reveal"><span class="eyebrow">ACADEMIC CURRICULUM</span><h2>அறிவின் பத்து கற்றல் அலகுகள்</h2><p>பல்கலைக்கழகத்தின் ஐந்து முக்கியப் பாட அலகுகளையும், GURUKULAM விரிவாக்கத்தின் ஐந்து கூடுதல் அலகுகளையும் ஒரே கற்றல் அமைப்பில் அணுகலாம்.</p></div>
+   <div class="curriculum-note reveal">ஒவ்வொரு அலகும் விரிவான பாடங்கள், கருத்து விளக்கங்கள், வரலாற்றுச் சான்றுகள், எடுத்துக்காட்டுகள், மறுபார்வை மற்றும் தேர்வுப் பயிற்சியுடன் உருவாக்கப்படும்.</div>
+  </div>
+
+  <div class="group">
+   <div class="group-head reveal"><div><span class="label english">PART 01 / CORE CURRICULUM</span><h3>பல்கலைக்கழகப் பாடத்திட்டம்</h3><p>NIT · HERITAGE OF TAMILS</p></div><span class="group-tag english">05 CORE UNITS</span></div>
+   <div class="unit-grid">
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80" alt="பழமையான நூல்கள்" loading="lazy"><span class="english">UNIT 01 · LANGUAGE & LITERATURE</span></div><div class="unit-body"><span class="unit-no">அலகு 01</span><h4>மொழி மற்றும் இலக்கியம்</h4><p>மொழிக்குடும்பங்கள், திராவிட மொழிகள், செம்மொழித் தமிழ், சங்க இலக்கியம், திருக்குறள், காப்பியங்கள் மற்றும் தமிழ் இலக்கிய மரபுகள்.</p><div class="unit-foot"><small>CORE CURRICULUM</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80" alt="வரலாற்றுச் சிற்பக்கலை" loading="lazy"><span class="english">UNIT 02 · ART & SCULPTURE</span></div><div class="unit-body"><span class="unit-no">அலகு 02</span><h4>பாறை ஓவியங்கள், ஓவியக்கலை மற்றும் சிற்பக்கலை</h4><p>பாறை ஓவியங்கள், நடுகற்கள், வெண்கலச் சிற்பங்கள், கோயில் கலை, கிராமத் தெய்வங்கள் மற்றும் இசைக்கருவிகள்.</p><div class="unit-foot"><small>CORE CURRICULUM</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="பாரம்பரிய நிகழ்த்துக் கலை" loading="lazy"><span class="english">UNIT 03 · FOLK & MARTIAL ARTS</span></div><div class="unit-body"><span class="unit-no">அலகு 03</span><h4>நாட்டுப்புறக் கலைகள் மற்றும் வீரக்கலைகள்</h4><p>தெருக்கூத்து, கரகாட்டம், வில்லுப்பாட்டு, கணியான் கூத்து, ஒயிலாட்டம், சிலம்பம், வளரி மற்றும் பாரம்பரிய விளையாட்டுகள்.</p><div class="unit-foot"><small>CORE CURRICULUM</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80" alt="தமிழக இயற்கை நிலப்பரப்பு" loading="lazy"><span class="english">UNIT 04 · THINAI CONCEPT</span></div><div class="unit-body"><span class="unit-no">அலகு 04</span><h4>தமிழர்களின் திணைக் கோட்பாடு</h4><p>ஐந்திணைகள், தாவரங்கள், விலங்குகள், அகம், புறம், அறம், சங்ககாலக் கல்வி, நகரங்கள் மற்றும் வாழ்வியல் தொடர்புகள்.</p><div class="unit-foot"><small>CORE CURRICULUM</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80" alt="இந்திய வரலாற்றுக் கட்டிடக்கலை" loading="lazy"><span class="english">UNIT 05 · FREEDOM & CULTURE</span></div><div class="unit-body"><span class="unit-no">அலகு 05</span><h4>இந்திய விடுதலைப் போராட்டத்திற்கும் இந்தியப் பண்பாட்டிற்கும் தமிழர்களின் பங்களிப்பு</h4><p>விடுதலைப் போராட்ட வீரர்கள், சமூக இயக்கங்கள், தமிழர் பங்களிப்புகள், பண்பாட்டு மரபுகள் மற்றும் அறிவுப் பாரம்பரியம்.</p><div class="unit-foot"><small>CORE CURRICULUM</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+   </div>
+  </div>
+
+  <div class="group">
+   <div class="group-head reveal"><div><span class="label english">PART 02 / EXTENDED LEARNING</span><h3>GURUKULAM விரிவாக்கப்பட்ட பாடத்திட்டம்</h3><p>தமிழர் அறிவின் கூடுதல் பரிமாணங்கள்</p></div><span class="group-tag english">05 EXTENSION UNITS</span></div>
+   <div class="unit-grid">
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="தொழில்நுட்பம்" loading="lazy"><span class="english">UNIT 06 · TECHNOLOGY</span></div><div class="unit-body"><span class="unit-no">அலகு 06</span><h4>தமிழரும் தொழில்நுட்பமும்</h4><p>நெசவு, உலோகத் தொழில், மண்பாண்டம், கட்டிடப் பொறியியல் மற்றும் பாரம்பரியத் தொழில்நுட்பங்கள்.</p><div class="unit-foot"><small>EXTENSION</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="வேளாண்மை நிலம்" loading="lazy"><span class="english">UNIT 07 · AGRICULTURE</span></div><div class="unit-body"><span class="unit-no">அலகு 07</span><h4>வேளாண்மை மற்றும் நீர்ப்பாசனத் தொழில்நுட்பம்</h4><p>கல்லணை, நீர்நிலை மேலாண்மை, பாசன முறைகள், மண் வளம் மற்றும் நிலைத்த வேளாண்மை.</p><div class="unit-foot"><small>EXTENSION</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1494783367193-149034c05e8f?auto=format&fit=crop&w=900&q=80" alt="கடல் வணிகம்" loading="lazy"><span class="english">UNIT 08 · TRADE & HISTORY</span></div><div class="unit-body"><span class="unit-no">அலகு 08</span><h4>சங்ககால வரலாறு மற்றும் வணிகம்</h4><p>மூவேந்தர்கள், பண்டைய நகரங்கள், துறைமுகங்கள், ஏற்றுமதி, இறக்குமதி மற்றும் கடல் வணிகத் தொடர்புகள்.</p><div class="unit-foot"><small>EXTENSION</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80" alt="மூலிகைத் தாவரங்கள்" loading="lazy"><span class="english">UNIT 09 · TRADITIONAL KNOWLEDGE</span></div><div class="unit-body"><span class="unit-no">அலகு 09</span><h4>மருத்துவம் மற்றும் பாரம்பரிய அறிவியல்</h4><p>சித்த மருத்துவ மரபு, மூலிகை அறிவு, உணவு மரபுகள் மற்றும் பாரம்பரிய அறிவின் அறிவியல் அணுகுமுறை.</p><div class="unit-foot"><small>EXTENSION</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+    <article class="unit-card reveal"><div class="unit-photo"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="கணினித் தமிழ்" loading="lazy"><span class="english">UNIT 10 · DIGITAL TAMIL</span></div><div class="unit-body"><span class="unit-no">அலகு 10</span><h4>அறிவியல் தமிழ் மற்றும் கணினித் தமிழ்</h4><p>அறிவியல் சொற்கள், Unicode, தமிழ் கணினியியல், இயற்கை மொழிச் செயலாக்கம் மற்றும் செயற்கை நுண்ணறிவு.</p><div class="unit-foot"><small>EXTENSION</small><a href="learning.html">அலகைக் கற்க →</a></div></div></article>
+   </div>
+  </div>
+  <div style="text-align:center;margin-top:35px" class="reveal"><a class="btn btn-primary" href="learning.html">முழுமையான கற்றல் மையத்தைத் திற ↗</a></div>
+ </div>
 </section>
 
-
-<!-- ================= LEARNING EXPERIENCE ================= -->
-
-<section class="learning-section" id="learning">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span class="eyebrow">DIGITAL LEARNING ENVIRONMENT</span>
-            <h2>வாசிப்பைத் தாண்டிய கற்றல் அனுபவம்</h2>
-            <p>
-                பாடங்களைப் படித்தல், கருத்துகளைப் புரிந்துகொள்ளுதல்,
-                அறிவை மதிப்பிடுதல் மற்றும் தனிப்பட்ட முன்னேற்றத்தை
-                தொடர்ந்து கண்காணித்தல்.
-            </p>
-        </div>
-
-        <div class="learning-grid">
-
-            <article class="learning-card reveal">
-                <span class="card-index">01 / LEARN</span>
-                <h3>விரிவான பாடங்கள்</h3>
-                <p>
-                    ஒவ்வொரு தலைப்பிற்கும் விளக்கங்கள்,
-                    எடுத்துக்காட்டுகள், முக்கியக் கருத்துகள்,
-                    வரலாற்றுச் சான்றுகள் மற்றும் பாடச் சுருக்கங்கள்.
-                </p>
-            </article>
-
-            <article class="learning-card reveal">
-                <span class="card-index">02 / EXPLORE</span>
-                <h3>மரபு மற்றும் காட்சியியல்</h3>
-                <p>
-                    வரலாற்று இடங்கள், கல்வெட்டுகள், கலைப்பொருட்கள்,
-                    சிற்பங்கள் மற்றும் பண்பாட்டு ஆவணங்களை
-                    காட்சிகளுடன் ஆராயும் வசதி.
-                </p>
-            </article>
-
-            <article class="learning-card reveal">
-                <span class="card-index">03 / ASSESS</span>
-                <h3>திறன் மதிப்பீடு</h3>
-                <p>
-                    ஒரு மதிப்பெண், இரண்டு மதிப்பெண் மற்றும்
-                    பதினான்கு மதிப்பெண் வினாக்களுக்கான
-                    தனித்த பயிற்சி அமைப்பு.
-                </p>
-            </article>
-
-            <article class="learning-card reveal">
-                <span class="card-index">04 / TRACK</span>
-                <h3>கற்றல் முன்னேற்றம்</h3>
-                <p>
-                    நிறைவு செய்யப்பட்ட பாடங்கள், வினாடி வினாக்கள்,
-                    சாதனைகள் மற்றும் கற்றல் நிலையைப் பதிவு செய்தல்.
-                </p>
-            </article>
-
-            <article class="learning-card reveal">
-                <span class="card-index">05 / REVISE</span>
-                <h3>தேர்வுத் தயாரிப்பு</h3>
-                <p>
-                    முக்கியமான வினாக்கள், மாதிரி விடைகள்,
-                    தேர்வுக்கான கருத்துச் சுருக்கங்கள்
-                    மற்றும் மறுபயிற்சி.
-                </p>
-            </article>
-
-            <article class="learning-card reveal">
-                <span class="card-index">06 / CONNECT</span>
-                <h3>மரபும் நவீன அறிவியலும்</h3>
-                <p>
-                    பாரம்பரிய அறிவை இன்றைய தொழில்நுட்பம்,
-                    அறிவியல் ஆய்வு மற்றும் டிஜிட்டல் உலகத்துடன்
-                    தொடர்புபடுத்திப் புரிந்துகொள்ளுதல்.
-                </p>
-            </article>
-
-        </div>
-
-    </div>
+<section class="section alt" id="learning">
+ <div class="container">
+  <div class="section-head reveal"><span class="eyebrow">THE LEARNING EXPERIENCE</span><h2>வாசிப்பைத் தாண்டிய முழுமையான கற்றல் அனுபவம்</h2><p>ஒவ்வொரு பாடத்தையும் புரிந்துகொண்டு, பயிற்சி செய்து, மதிப்பீடு செய்து, தனிப்பட்ட முன்னேற்றத்தைப் பதிவு செய்யும் வகையில் GURUKULAM உருவாக்கப்படுகிறது.</p></div>
+  <div class="learning-grid">
+   <article class="feature reveal"><span class="feature-index">01 / LEARN</span><h3>விரிவான பாடங்கள்</h3><p>ஒவ்வொரு தலைப்பிற்கும் விரிவான விளக்கங்கள், துணைத்தலைப்புகள், எடுத்துக்காட்டுகள், வரலாற்றுச் சான்றுகள் மற்றும் பாடச் சுருக்கங்கள்.</p></article>
+   <article class="feature reveal"><span class="feature-index">02 / EXPLORE</span><h3>டிஜிட்டல் நூலகம்</h3><p>பாடப்பகுதிகளை ஒழுங்காக வாசித்தல், தலைப்புகளைத் தேடுதல், குறிப்பிட்ட உள்ளடக்கத்தை மீண்டும் அணுகுதல்.</p></article>
+   <article class="feature reveal"><span class="feature-index">03 / ASSESS</span><h3>பாடவாரி வினாடி வினா</h3><p>ஒவ்வொரு பாடத்திற்குப் பிறகும் MCQ பயிற்சி, உடனடி மதிப்பீடு மற்றும் விடை விளக்கங்கள்.</p></article>
+   <article class="feature reveal"><span class="feature-index">04 / TRACK</span><h3>கற்றல் முன்னேற்றம்</h3><p>நிறைவு செய்யப்பட்ட பாடங்கள், மதிப்பீடுகள், கற்றல் நிலை மற்றும் சாதனைகளைப் பதிவு செய்தல்.</p></article>
+   <article class="feature reveal"><span class="feature-index">05 / REVISE</span><h3>தேர்வுத் தயாரிப்பு</h3><p>ஒரு மதிப்பெண், இரண்டு மதிப்பெண் மற்றும் பதினான்கு மதிப்பெண் வினாக்கள்; மாதிரி விடைகள் மற்றும் மறுபயிற்சி.</p></article>
+   <article class="feature reveal"><span class="feature-index">06 / CONNECT</span><h3>மரபும் நவீன அறிவியலும்</h3><p>பாரம்பரிய அறிவை இன்றைய அறிவியல், தொழில்நுட்பம் மற்றும் டிஜிட்டல் உலகத்துடன் தொடர்புபடுத்திப் புரிந்துகொள்ளுதல்.</p></article>
+  </div>
+ </div>
 </section>
 
-
-<!-- ================= ASSESSMENT ================= -->
-
-<section class="assessment-section" id="assessment">
-
-    <div class="container assessment-layout">
-
-        <div class="assessment-copy reveal">
-
-            <span class="eyebrow">ACADEMIC ASSESSMENT CENTRE</span>
-
-            <h2>
-                கற்ற அறிவைச் சோதித்து,
-                தேர்வுத் திறனை வளர்த்திடு.
-            </h2>
-
-            <p>
-                பாடங்களைப் புரிந்துகொண்ட பிறகு, பல்வேறு
-                வினா வகைகள் மூலம் அறிவை மதிப்பிடவும்,
-                தேர்வுக்கான பதில்களைப் பயிற்சி செய்யவும்
-                இந்த மதிப்பீட்டு அமைப்பு வடிவமைக்கப்படுகிறது.
-            </p>
-
-            <div class="assessment-types">
-
-                <div class="assessment-type">
-                    <strong>01</strong>
-                    <span>ஒரு மதிப்பெண் வினாக்கள்</span>
-                </div>
-
-                <div class="assessment-type">
-                    <strong>02</strong>
-                    <span>இரண்டு மதிப்பெண் வினாக்கள்</span>
-                </div>
-
-                <div class="assessment-type">
-                    <strong>14</strong>
-                    <span>பதினான்கு மதிப்பெண் வினாக்கள்</span>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="assessment-panel reveal">
-
-            <span class="eyebrow">EXAM PREPARATION</span>
-
-            <h3>மதிப்பீட்டு அமைப்பு</h3>
-
-            <p>
-                ஒவ்வொரு வினா வகைக்கும் ஏற்ற பயிற்சி
-                மற்றும் பதில் அமைப்பைப் பயன்படுத்தி
-                தேர்வுக்குத் தயாராகலாம்.
-            </p>
-
-            <ul class="assessment-list">
-                <li>ஒரு மதிப்பெண் <span>Objective / MCQ</span></li>
-                <li>இரண்டு மதிப்பெண் <span>Short Answers</span></li>
-                <li>பதினான்கு மதிப்பெண் <span>Long Answers</span></li>
-                <li>பாடவாரியான வினாடி வினா <span>Quiz</span></li>
-                <li>மதிப்பெண் மற்றும் முன்னேற்றம் <span>Results</span></li>
-            </ul>
-
-            <a href="learning.html" class="btn btn-primary"
-               style="width:100%;margin-top:22px">
-                மதிப்பீட்டு மையத்தை அணுகு ↗
-            </a>
-
-        </div>
-
-    </div>
+<section class="section assessment" id="assessment">
+ <div class="container assess-grid">
+  <div class="assess-copy reveal"><span class="eyebrow">ACADEMIC ASSESSMENT</span><h2>கற்ற அறிவைத் தேர்வின் மூலம் உறுதிப்படுத்துங்கள்.</h2><p>பாடங்களைப் புரிந்துகொள்வதுடன், பல்கலைக்கழகத் தேர்வு முறைக்கேற்ற வினா வகைகளில் தொடர்ந்து பயிற்சி செய்யும் வசதி.</p>
+   <div class="mark-grid"><div class="mark"><strong>01</strong><span>ஒரு மதிப்பெண் வினாக்கள்</span></div><div class="mark"><strong>02</strong><span>இரண்டு மதிப்பெண் வினாக்கள்</span></div><div class="mark"><strong>14</strong><span>விரிவான கட்டுரை விடைகள்</span></div></div>
+  </div>
+  <div class="assess-panel reveal"><h3>தேர்வு மையத்தில்</h3><p>பாடத்தின் அடிப்படையில் மதிப்பீடு மற்றும் எழுதிப் பயிற்சி செய்யும் வசதிகள்.</p><ul><li>விடைத் தேர்வு மற்றும் மதிப்பெண் கணக்கீடு <span>MCQ</span></li><li>சுருக்கமான விடை எழுதும் பயிற்சி <span>2 MARK</span></li><li>கட்டமைக்கப்பட்ட நீண்ட விடை <span>14 MARK</span></li><li>மாதிரி விடைகள் மற்றும் மறுபார்வை <span>REVISE</span></li></ul><a class="btn btn-primary" style="margin-top:22px" href="learning.html">மதிப்பீட்டு மையத்திற்குச் செல் ↗</a></div>
+ </div>
 </section>
 
-
-<!-- ================= PROGRESS ================= -->
-
-<section class="progress-section" id="progress">
-
-    <div class="container">
-
-        <div class="progress-heading reveal">
-            <div class="section-heading">
-                <span class="eyebrow">STUDENT LEARNING DASHBOARD</span>
-                <h2>உங்கள் கற்றல் முன்னேற்றம்</h2>
-                <p>
-                    உங்கள் உலாவியில் சேமிக்கப்படும் கற்றல் பதிவுகளின்
-                    அடிப்படையில் முன்னேற்றத்தை இங்கு காணலாம்.
-                </p>
-            </div>
-        </div>
-
-
-        <div class="progress-panel reveal">
-
-            <div class="progress-item">
-                <span>மொத்த அலகுகள்</span>
-                <strong>10</strong>
-            </div>
-
-            <div class="progress-item">
-                <span>நிறைவு செய்த பாடங்கள்</span>
-                <strong id="completedLessons">0</strong>
-            </div>
-
-            <div class="progress-item">
-                <span>பெற்ற சாதனைகள்</span>
-                <strong id="earnedBadges">0</strong>
-            </div>
-
-            <div class="progress-item">
-                <span>கற்றல் நிலை</span>
-                <strong id="learningLevel">தொடக்கம்</strong>
-            </div>
-
-        </div>
-
-        <div class="progress-track reveal">
-            <div class="progress-fill" id="overallProgress"></div>
-        </div>
-
-        <div class="progress-caption english" id="progressCaption">
-            0% COMPLETED
-        </div>
-
-    </div>
+<section class="section" id="progress">
+ <div class="container">
+  <div class="section-head reveal" style="text-align:center;margin:0 auto 35px"><span class="eyebrow">YOUR LEARNING JOURNEY</span><h2>ஒவ்வொரு பாடமும் ஒரு முன்னேற்றம்.</h2><p>கற்றல் மையத்தில் பாடங்களை நிறைவு செய்து, மதிப்பீடுகளில் பங்கேற்று, உங்கள் தனிப்பட்ட கற்றல் பயணத்தைத் தொடருங்கள்.</p></div>
+  <div class="progress-panel reveal">
+   <div class="progress-item"><strong>10</strong><span>கற்றல் அலகுகள்</span></div><div class="progress-item"><strong>30+</strong><span>பாடங்கள் — விரிவாக்கம் நடைபெறும்</span></div><div class="progress-item"><strong>03</strong><span>மதிப்பீட்டு வகைகள்</span></div><div class="progress-item"><strong>∞</strong><span>மீண்டும் கற்கும் வாய்ப்பு</span></div>
+  </div>
+  <p class="progress-note">தனிப்பட்ட நிறைவு நிலை மற்றும் மதிப்பெண்கள் கற்றல் மையத்தில் காண்பிக்கப்படும்.</p>
+ </div>
 </section>
 
-
-<!-- ================= HERITAGE ARCHIVE ================= -->
-
-<section class="archive-section">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span class="eyebrow">RESEARCH & HERITAGE ARCHIVE</span>
-            <h2>ஆய்வுக்கான அறிவுக் களஞ்சியம்</h2>
-            <p>
-                பாடத்திட்டத்திற்கு அப்பால், தமிழர் வரலாற்றின்
-                முக்கிய ஆதாரங்களையும் பண்பாட்டு மரபுகளையும்
-                ஆராய்வதற்கான விரிவாக்கப்பட்ட பகுதி.
-            </p>
-        </div>
-
-
-        <div class="archive-grid">
-
-            <article class="archive-card reveal">
-                <span class="archive-index">ARCHIVE 01</span>
-                <h3>தமிழக அரச மரபுகள்</h3>
-                <p>சேரர், சோழர், பாண்டியர் மற்றும் பிற தமிழ் அரச மரபுகள்.</p>
-            </article>
-
-            <article class="archive-card reveal">
-                <span class="archive-index">ARCHIVE 02</span>
-                <h3>கல்வெட்டுகள் மற்றும் செப்பேடுகள்</h3>
-                <p>வரலாற்றை உறுதிப்படுத்த உதவும் எழுத்துப் பதிவுகள்.</p>
-            </article>
-
-            <article class="archive-card reveal">
-                <span class="archive-index">ARCHIVE 03</span>
-                <h3>ஓலைச்சுவடிகள்</h3>
-                <p>பழந்தமிழ் நூல்கள் மற்றும் கையெழுத்து மரபுகள்.</p>
-            </article>
-
-            <article class="archive-card reveal">
-                <span class="archive-index">ARCHIVE 04</span>
-                <h3>வரலாற்று இடங்கள்</h3>
-                <p>பண்டைய நகரங்கள், துறைமுகங்கள் மற்றும் தொல்லியல் தளங்கள்.</p>
-            </article>
-
-        </div>
-
-    </div>
+<section class="section alt" id="archive">
+ <div class="container">
+  <div class="section-head reveal"><span class="eyebrow">TAMIL HERITAGE ARCHIVE</span><h2>ஆய்வுக்கான அறிவுக் களஞ்சியம்</h2><p>பாடத்திட்டத்தைத் தாண்டி தமிழர் மரபின் பல்வேறு துறைகளை ஆராய்வதற்கான விரிவாக்கப் பகுதி.</p></div>
+  <div class="archive-grid">
+   <article class="archive-card reveal"><span>01 / LITERATURE</span><h3>இலக்கிய மரபுகள்</h3><p>சங்க இலக்கியம், காப்பியங்கள், அறநூல்கள் மற்றும் நவீனப் படைப்புகள்.</p></article>
+   <article class="archive-card reveal"><span>02 / ARCHAEOLOGY</span><h3>தொல்லியல் & கல்வெட்டுகள்</h3><p>காலக்கணிப்பு, அகழாய்வு, கல்வெட்டுகள் மற்றும் பொருள் சான்றுகள்.</p></article>
+   <article class="archive-card reveal"><span>03 / ART & ARCHITECTURE</span><h3>கலை & கட்டிடக்கலை</h3><p>சிற்பம், ஓவியம், கோயில் கட்டமைப்பு மற்றும் நிகழ்த்துக் கலைகள்.</p></article>
+   <article class="archive-card reveal"><span>04 / KNOWLEDGE</span><h3>பாரம்பரிய அறிவியல்</h3><p>வேளாண்மை, நீர்மேலாண்மை, தொழில்நுட்பம் மற்றும் அறிவு மரபுகள்.</p></article>
+  </div>
+ </div>
 </section>
 
-
-<!-- ================= CREDITS ================= -->
-
-<section class="credits-section" id="credits">
-
-    <div class="container">
-
-        <div class="credits-intro reveal">
-            <span class="eyebrow">ACADEMIC ACKNOWLEDGEMENT</span>
-
-            <h2 style="margin-top:15px;font-size:clamp(28px,3vw,40px);font-weight:600">
-                நன்றியும் கல்வி அங்கீகாரமும்
-            </h2>
-
-            <p style="margin-top:14px;color:var(--muted);font-size:13px;line-height:2.1">
-                கல்வி வழிகாட்டுதல், நிறுவன ஆதரவு மற்றும்
-                தனிப்பட்ட தொழில்நுட்பப் பங்களிப்பை மதித்து
-                இப்பகுதி அமைக்கப்பட்டுள்ளது.
-            </p>
-        </div>
-
-
-        <div class="credits-grid">
-
-            <article class="credit-card reveal">
-                <span class="credit-role">INSTITUTION</span>
-                <h3>Nehru Institute of Technology</h3>
-                <p>
-                    Coimbatore, Tamil Nadu.
-                    இக்கற்றல் முயற்சி தமிழர் மரபு குறித்த
-                    கல்வி அறிவை வளர்க்கும் நோக்கத்துடன்
-                    உருவாக்கப்பட்டுள்ளது.
-                </p>
-            </article>
-
-
-            <article class="credit-card reveal">
-                <span class="credit-role">INSTITUTIONAL LEADERSHIP</span>
-                <h3>Dr. M. Sivaraja</h3>
-                <p>
-                    Principal.
-                    நிறுவனத் தலைமையின் கல்விசார் ஆதரவிற்கு
-                    நன்றியுடன்.
-                </p>
-            </article>
-
-
-            <article class="credit-card reveal">
-                <span class="credit-role">FACULTY GUIDANCE</span>
-                <h3>Dr. Prabhakaran</h3>
-                <p>
-                    Faculty acknowledgement.
-                    கல்வி வழிகாட்டுதல் மற்றும் ஊக்கத்திற்கு
-                    நன்றியுடன்.
-                </p>
-            </article>
-
-        </div>
-
-
-        <div class="developer-block reveal">
-
-            <div>
-                <span class="credit-role">DESIGNED & DEVELOPED BY</span>
-
-                <h3>SABARISH P</h3>
-
-                <p>
-                    B.Tech Information Technology · 2026
-                </p>
-
-                <p>
-                    Concept, interface design, content architecture
-                    and development.
-                </p>
-            </div>
-
-            <div class="developer-mark english">
-                G / 01
-            </div>
-
-        </div>
-
-    </div>
+<section class="closing">
+ <div class="container"><span class="eyebrow">BEGIN YOUR JOURNEY</span><h2>மரபைக் கற்போம் · அறிவைப் போற்றுவோம் · எதிர்காலத்தை உருவாக்குவோம்</h2><p>தமிழர் அறிவு மரபை ஆழமாக அறிய உங்கள் கற்றல் பயணத்தை இன்றே தொடங்குங்கள்.</p><a class="btn btn-primary" href="learning.html">GURUKULAM கற்றல் மையம் ↗</a></div>
 </section>
-
 </main>
 
-
-<!-- ================= FOOTER ================= -->
-
-<footer class="site-footer">
-
-    <div class="container footer-inner">
-
-        <div class="footer-brand english">
-            GURUKULAM
-        </div>
-
-        <div class="footer-text">
-            தமிழர் மரபை அறிதல் · அறிவை வளர்த்தல் · எதிர்காலத்தை உருவாக்குதல்
-        </div>
-
-        <div class="footer-copy english">
-            © <span id="currentYear">2026</span> GURUKULAM
-        </div>
-
-    </div>
-
-</footer>
-
-
-<button class="back-top" id="backTop" aria-label="Back to top">
-    ↑
-</button>
-
-
-<!-- EXISTING PROGRESS ENGINE -->
-
-<script src="js/app.js"></script>
-
-
-<!-- HOMEPAGE INTERACTIONS -->
-
+<footer><div class="container footer-inner"><div class="footer-brand">GURUKULAM</div><div class="footer-copy">தமிழர் மரபு · அறிவு · ஆய்வு<br>Designed & Developed as an independent learning initiative.</div><a class="footer-top" href="#home">மேலே செல்ல ↑</a></div></footer>
+<button class="back-top" id="backTop" aria-label="மேலே செல்ல">↑</button>
 <script>
 "use strict";
-
-/* ================= MOBILE NAVIGATION ================= */
-
-const navToggle = document.getElementById("navToggle");
-const siteNav = document.getElementById("siteNav");
-
-navToggle.addEventListener("click", () => {
-    const opened = siteNav.classList.toggle("open");
-
-    navToggle.textContent = opened ? "×" : "☰";
-    navToggle.setAttribute("aria-expanded", String(opened));
+const menuToggle=document.getElementById("menuToggle");
+const siteNav=document.getElementById("siteNav");
+menuToggle.addEventListener("click",()=>{
+ const open=siteNav.classList.toggle("open");
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.textContent=open?"×":"☰";
 });
-
-siteNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        siteNav.classList.remove("open");
-        navToggle.textContent = "☰";
-        navToggle.setAttribute("aria-expanded", "false");
-    });
-});
-
-
-/* ================= SCROLL REVEAL ================= */
-
-const revealObserver = new IntersectionObserver(
-    entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    },
-    { threshold: 0.12 }
-);
-
-document.querySelectorAll(".reveal").forEach(element => {
-    revealObserver.observe(element);
-});
-
-
-/* ================= BACK TO TOP ================= */
-
-const backTop = document.getElementById("backTop");
-
-window.addEventListener("scroll", () => {
-    backTop.classList.toggle("show", window.scrollY > 500);
-});
-
-backTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-
-/* ================= FOOTER YEAR ================= */
-
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
-
-
-/* ================= STUDENT PROGRESS ================= */
-
-function refreshGurukulamDashboard() {
-
-    let data = {
-        completedLessons: [],
-        completedQuizzes: [],
-        completedAssessments: [],
-        achievements: [],
-        totalXP: 0
-    };
-
-    try {
-        const stored = localStorage.getItem(
-            "gurukulam_student_progress"
-        );
-
-        if (stored) {
-            data = {
-                ...data,
-                ...JSON.parse(stored)
-            };
-        }
-    } catch (error) {
-        console.warn("Unable to load student progress.", error);
-    }
-
-    const lessons = Array.isArray(data.completedLessons)
-        ? data.completedLessons.length : 0;
-
-    const quizzes = Array.isArray(data.completedQuizzes)
-        ? data.completedQuizzes.length : 0;
-
-    const achievements = Array.isArray(data.achievements)
-        ? data.achievements.length : 0;
-
-    const assessments = Array.isArray(data.completedAssessments)
-        ? data.completedAssessments.length : 0;
-
-    document.getElementById("completedLessons").textContent = lessons;
-
-    document.getElementById("earnedBadges").textContent = achievements;
-
-    let level = "தொடக்கம்";
-
-    const activity = lessons + quizzes + assessments;
-
-    if (activity >= 50) level = "அறிவின் வல்லுநர்";
-    else if (activity >= 30) level = "அறிவுச் செல்வர்";
-    else if (activity >= 20) level = "முன்னேறியவர்";
-    else if (activity >= 10) level = "ஆர்வமிக்கவர்";
-    else if (activity >= 1) level = "கற்றல் பயணி";
-
-    document.getElementById("learningLevel").textContent = level;
-
-    const percentage = Math.min(100, (lessons / 30) * 100);
-
-    document.getElementById("overallProgress").style.width =
-        percentage + "%";
-
-    document.getElementById("progressCaption").textContent =
-        Math.round(percentage) + "% OF 30 LESSONS COMPLETED";
-}
-
-refreshGurukulamDashboard();
-
-window.addEventListener("storage", refreshGurukulamDashboard);
-
-window.addEventListener("focus", refreshGurukulamDashboard);
-
+siteNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+ siteNav.classList.remove("open");
+ menuToggle.setAttribute("aria-expanded","false");
+ menuToggle.textContent="☰";
+}));
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{
+ backTop.classList.toggle("show",window.scrollY>500);
+},{passive:true});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});
+},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
-
 </body>
 </html>
